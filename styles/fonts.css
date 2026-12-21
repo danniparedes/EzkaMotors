@@ -1,0 +1,36 @@
+/**
+ * @file styles/fonts.css
+ * @description Local @font-face declarations for designer-supplied brand fonts.
+ * Place webfont files (.woff2, .woff, .ttf, or .otf) inside `assets/fonts/`,
+ * register each weight below, and reference the family names in
+ * `styles/tokens.css` (--font-display, --font-nav, --font-sans).
+ *
+ * Note: Paths inside CSS are resolved relative to `styles/`, so local font
+ * files are referenced via `../assets/fonts/<filename>`.
+ */
+
+/*
+ * Example — Display / Headline typeface:
+ *
+ * @font-face {
+ *   font-family: 'EzkaDisplay';
+ *   src:
+ *     url('../assets/fonts/ezka-display-black.woff2') format('woff2'),
+ *     url('../assets/fonts/ezka-display-black.ttf') format('truetype');
+ *   font-weight: 900;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ *
+ * Example — Body / UI typeface (repeat per weight: 300, 400, 600, 700):
+ *
+ * @font-face {
+ *   font-family: 'EzkaSans';
+ *   src:
+ *     url('../assets/fonts/ezka-sans-regular.woff2') format('woff2'),
+ *     url('../assets/fonts/ezka-sans-regular.ttf') format('truetype');
+ *   font-weight: 400;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */

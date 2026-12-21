@@ -1,0 +1,20 @@
+# Git ignore rules for the Ezka Motors web project.
+# Excludes workspace metadata, uploaded reference files, and local OS artifacts.
+
+# Open Design workspace metadata
+.od-frames/
+.od-skills/
+.open-design/
+*.artifact.json
+
+# Large reference uploads and chat screenshots (kept locally, excluded from repo)
+Web-Ezka-Motors.pdf
+Web-Ezka-Motors.jpg
+image.png
+image-1.png
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
