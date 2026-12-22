@@ -120,6 +120,10 @@
       EzkaApp.carousels.initFaqCarousel();
     }
 
+    if (EzkaApp.animations) {
+      EzkaApp.animations.initScrollReveals();
+    }
+
     const modalController = EzkaApp.modals
       ? EzkaApp.modals.createModalController()
       : null;

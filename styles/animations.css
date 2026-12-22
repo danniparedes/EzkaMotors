@@ -1,0 +1,356 @@
+/**
+ * @file styles/animations.css
+ * @description Scroll-triggered entrances, hero slide choreography, and ambient
+ * animated gradient shifts for the Ezka Motors landing page. Uses GPU-composited
+ * properties only (`transform` and `opacity`), progressive enhancement via
+ * `html.has-reveal-animations`, and full `prefers-reduced-motion` support.
+ *
+ * Supported declarative attributes:
+ * - `data-reveal="from-left"`  — Photos/media anchored on the left fade & glide right.
+ * - `data-reveal="from-right"` — Photos/media anchored on the right fade & glide left.
+ * - `data-reveal="zoom-in"`    — Headings and titles fade & scale smoothly into place.
+ * - `data-reveal="fade-up"`    — Supporting copy, lists, steps, and CTAs rise gently.
+ * - `data-reveal-delay="1..4"` — Optional stagger multiplier (`--reveal-stagger`).
+ *
+ * Animated gradient surfaces (pure CSS, paused automatically under reduced motion):
+ * - `.hero__ribbon`, `.hero__ribbon--baw`, `.route-callout`, `.btn--gradient`,
+ *   `.modal-dialog__accent` (horizontal spectrum sweep)
+ * - `.agenda-band`, `.lower-band` (ambient radial aurora drift)
+ */
+
+/* ---------------------------------------------------------------------------
+ * 1. Base Scroll-Reveal States (Active Only When JS Enables Animations)
+ * ------------------------------------------------------------------------ */
+.has-reveal-animations [data-reveal] {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition-property: opacity, transform;
+  transition-timing-function: var(--ease-out);
+  transition-duration: var(--duration-reveal-content);
+}
+
+.has-reveal-animations [data-reveal='from-left'] {
+  transform: translate3d(calc(var(--reveal-distance-x) * -1), 0, 0);
+  transition-duration: var(--duration-reveal-media);
+}
+
+.has-reveal-animations [data-reveal='from-right'] {
+  transform: translate3d(var(--reveal-distance-x), 0, 0);
+  transition-duration: var(--duration-reveal-media);
+}
+
+.has-reveal-animations [data-reveal='zoom-in'] {
+  transform: scale(var(--reveal-zoom-scale));
+  transform-origin: center center;
+  transition-duration: var(--duration-reveal-title);
+}
+
+.has-reveal-animations [data-reveal='fade-up'] {
+  transform: translate3d(0, var(--reveal-distance-y), 0);
+  transition-duration: var(--duration-reveal-content);
+}
+
+/* Revealed resting state */
+.has-reveal-animations [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. Stagger Delays (driven by --reveal-stagger in styles/tokens.css)
+ * ------------------------------------------------------------------------ */
+.has-reveal-animations [data-reveal-delay='1'] {
+  transition-delay: calc(var(--reveal-stagger) * 1);
+}
+
+.has-reveal-animations [data-reveal-delay='2'] {
+  transition-delay: calc(var(--reveal-stagger) * 2);
+}
+
+.has-reveal-animations [data-reveal-delay='3'] {
+  transition-delay: calc(var(--reveal-stagger) * 3);
+}
+
+.has-reveal-animations [data-reveal-delay='4'] {
+  transition-delay: calc(var(--reveal-stagger) * 4);
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. Hero Slider Choreographed Entrances (Initial Load & Slide Transitions)
+ * Keeps inactive slides in their pre-entrance pose so both first load and
+ * subsequent Scene 1 <-> Scene 2 switches replay the title zoom-in and
+ * directional vehicle/brand entrances smoothly.
+ * ------------------------------------------------------------------------ */
+.has-reveal-animations .hero-slide {
+  transform: none;
+}
+
+.has-reveal-animations .hero-slide .hero__title,
+.has-reveal-animations .hero-slide .hero__subtitle,
+.has-reveal-animations .hero-slide .hero__actions,
+.has-reveal-animations .hero-slide .hero__vehicle-wrap,
+.has-reveal-animations .hero-slide .hero__brand-mark,
+.has-reveal-animations .hero-slide .hero__brand-wordmark {
+  transition-property: opacity, transform;
+  transition-timing-function: var(--ease-out);
+}
+
+.has-reveal-animations .hero-slide .hero__title {
+  transform-origin: center center;
+  transition-duration: var(--duration-reveal-title);
+}
+
+.has-reveal-animations .hero-slide .hero__subtitle {
+  transition-duration: var(--duration-reveal-content);
+  transition-delay: calc(var(--reveal-stagger) * 1);
+}
+
+.has-reveal-animations .hero-slide .hero__actions {
+  transition-duration: var(--duration-reveal-content);
+  transition-delay: calc(var(--reveal-stagger) * 2);
+}
+
+.has-reveal-animations .hero-slide .hero__vehicle-wrap {
+  transition-duration: var(--duration-reveal-media);
+  transition-delay: calc(var(--reveal-stagger) * 1);
+}
+
+.has-reveal-animations .hero-slide .hero__brand-mark,
+.has-reveal-animations .hero-slide .hero__brand-wordmark {
+  transition-duration: var(--duration-reveal-media);
+  transition-delay: calc(var(--reveal-stagger) * 2);
+}
+
+/* Pre-entrance state before initial hero load or while a slide is inactive */
+.has-reveal-animations .hero:not(.is-hero-entered) .hero-slide .hero__title,
+.has-reveal-animations .hero-slide:not(.is-active) .hero__title {
+  opacity: 0;
+  transform: scale(var(--reveal-zoom-scale));
+}
+
+.has-reveal-animations .hero:not(.is-hero-entered) .hero-slide .hero__subtitle,
+.has-reveal-animations .hero-slide:not(.is-active) .hero__subtitle,
+.has-reveal-animations .hero:not(.is-hero-entered) .hero-slide .hero__actions,
+.has-reveal-animations .hero-slide:not(.is-active) .hero__actions {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-distance-y), 0);
+}
+
+.has-reveal-animations .hero:not(.is-hero-entered) .hero-slide .hero__vehicle-wrap,
+.has-reveal-animations .hero-slide:not(.is-active) .hero__vehicle-wrap {
+  opacity: 0;
+  transform: translate3d(calc(var(--reveal-distance-x) * -1), 0, 0);
+}
+
+.has-reveal-animations .hero:not(.is-hero-entered) .hero-slide .hero__brand-mark,
+.has-reveal-animations .hero-slide:not(.is-active) .hero__brand-mark,
+.has-reveal-animations .hero:not(.is-hero-entered) .hero-slide .hero__brand-wordmark,
+.has-reveal-animations .hero-slide:not(.is-active) .hero__brand-wordmark {
+  opacity: 0;
+  transform: translate3d(var(--reveal-distance-x), 0, 0);
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. Ambient Gradient-Shift Animations for Brand Gradient Boxes
+ * Animates a 200%-wide repeating `::before` spectrum (plus a drifting radial
+ * aurora `::after` on the multi-layer bands) using GPU-composited `transform`
+ * only. `isolation: isolate` keeps pseudo-elements cleanly behind text and
+ * logos; `prefers-reduced-motion: reduce` below disables them and falls back
+ * to the static Ezka gradients in styles/tokens.css.
+ * ------------------------------------------------------------------------ */
+@keyframes ezka-gradient-flow {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes ezka-aurora-drift {
+  0% {
+    transform: translate3d(-16%, 8%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(16%, -10%, 0) scale(1.14);
+  }
+  100% {
+    transform: translate3d(-8%, -4%, 0) scale(1.06);
+  }
+}
+
+@keyframes ezka-aurora-drift-tall {
+  0% {
+    transform: translate3d(-14%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14%, 5%, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(-6%, 6%, 0) scale(1.04);
+  }
+}
+
+/* Establish isolated, clipped stacking contexts on every gradient surface */
+.hero__ribbon,
+.route-callout,
+.agenda-band,
+.lower-band,
+.btn--gradient,
+.modal-dialog__accent {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* Seamless 2-tile continuous spectrum wave (50% background-size = 1x parent
+   width, so translating -50% loops infinitely with zero seam or pause) */
+.hero__ribbon::before,
+.route-callout::before,
+.agenda-band::before,
+.lower-band::before,
+.btn--gradient::before,
+.modal-dialog__accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  width: 200%;
+  background-size: 50% 100%;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero__ribbon::before {
+  background-image: var(--gradient-hero-ribbon-flow);
+  animation: ezka-gradient-flow var(--duration-gradient-shift) linear infinite;
+}
+
+.hero__ribbon--baw::before {
+  background-image: var(--gradient-hero-ribbon-baw-flow);
+  animation: ezka-gradient-flow var(--duration-gradient-shift) linear infinite
+    reverse;
+}
+
+/* Pause hidden hero slide gradient animation to save GPU work */
+.hero-slide:not(.is-active) .hero__ribbon::before {
+  animation-play-state: paused;
+}
+
+.route-callout::before {
+  background-image: var(--gradient-route-card-flow);
+  animation: ezka-gradient-flow calc(var(--duration-gradient-shift) * 0.9)
+    linear infinite;
+}
+
+.btn--gradient::before {
+  background-image: var(--gradient-cta-featured-flow);
+  animation: ezka-gradient-flow calc(var(--duration-gradient-shift) * 0.75)
+    linear infinite;
+}
+
+.modal-dialog__accent::before {
+  background-image: var(--gradient-hero-ribbon-flow);
+  animation: ezka-gradient-flow calc(var(--duration-gradient-shift) * 0.8)
+    linear infinite;
+}
+
+.modal-backdrop:not(.is-open) .modal-dialog__accent::before {
+  animation-play-state: paused;
+}
+
+/* Multi-layer aurora bands: deep-blue base + flowing color wave (::before) +
+   drifting radial aurora lights (::after) */
+.agenda-band {
+  background-image: var(--gradient-agenda-base);
+}
+
+.agenda-band::before {
+  background-image: var(--gradient-agenda-flow);
+  animation: ezka-gradient-flow calc(var(--duration-gradient-ambient) * 0.9)
+    linear infinite;
+}
+
+.agenda-band::after {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  background-image: var(--gradient-agenda-aurora);
+  pointer-events: none;
+  will-change: transform;
+  animation: ezka-aurora-drift var(--duration-gradient-ambient) ease-in-out
+    infinite alternate;
+}
+
+.lower-band {
+  background-image: var(--gradient-lower-base);
+}
+
+.lower-band::before {
+  background-image: var(--gradient-lower-flow);
+  animation: ezka-gradient-flow calc(var(--duration-gradient-ambient) * 1.2)
+    linear infinite;
+}
+
+.lower-band::after {
+  content: '';
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  background-image: var(--gradient-lower-aurora);
+  pointer-events: none;
+  will-change: transform;
+  animation: ezka-aurora-drift-tall calc(var(--duration-gradient-ambient) * 1.35)
+    ease-in-out infinite alternate;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. Responsive Tuning & Reduced Motion Safeguards
+ * ------------------------------------------------------------------------ */
+@media (max-width: 860px) {
+  :root {
+    --reveal-distance-x: 24px;
+    --reveal-distance-y: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-reveal-animations [data-reveal],
+  .has-reveal-animations .hero-slide .hero__title,
+  .has-reveal-animations .hero-slide .hero__subtitle,
+  .has-reveal-animations .hero-slide .hero__actions,
+  .has-reveal-animations .hero-slide .hero__vehicle-wrap,
+  .has-reveal-animations .hero-slide .hero__brand-mark,
+  .has-reveal-animations .hero-slide .hero__brand-wordmark {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .agenda-band {
+    background-image: var(--gradient-agenda-band);
+  }
+
+  .lower-band {
+    background-image: var(--gradient-lower-band);
+  }
+
+  .hero__ribbon::before,
+  .route-callout::before,
+  .agenda-band::before,
+  .agenda-band::after,
+  .lower-band::before,
+  .lower-band::after,
+  .btn--gradient::before,
+  .modal-dialog__accent::before {
+    display: none !important;
+    animation: none !important;
+  }
+}

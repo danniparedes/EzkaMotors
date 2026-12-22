@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<!--
+  @file index.html
+  @description Semantic HTML5 entry point for the Ezka Motors Ecuador landing page.
+  Structured into modular sections matching the supplied Ezka Motors reference design:
+  Header, Hero Slider (Skyworth EV6 II & BAW 212), Three-Pillar Value Row, Route Carousel (BAW 212 / EV6 II),
+  Model Comparison Grid, Appointment Steps Banner, EV & Financing Editorial Splits,
+  FAQ Carousel, Quito Showroom & Map, Footer, and Accessible Interactive Demo Modals.
+-->
+<html lang="es-EC">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ezka Motors | Te acompañamos en la ruta</title>
+    <meta
+      name="description"
+      content="Ezka Motors en Quito, Ecuador. Conoce el Skyworth EV6 II 100% eléctrico y el BAW 212 4x4 con respaldo Asia Motors. Agenda tu test drive hoy."
+    />
+
+    <!-- Display font via Google Fonts (Bliss Pro, Manrope & Source Sans Variable load locally via styles/fonts.css) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Modular stylesheets: fonts -> tokens -> base -> components -> sections -> animations -->
+    <link rel="stylesheet" href="styles/fonts.css" />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+    <link rel="stylesheet" href="styles/sections.css" />
+    <link rel="stylesheet" href="styles/animations.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+    <!-- =====================================================================
+         1. Site Header & Desktop Navigation
+    ====================================================================== -->
+    <header class="site-header" id="inicio" data-header>
+      <div class="container container--wide site-header__inner">
+        <a
+          class="site-header__brand"
+          href="#inicio"
+          aria-label="Ezka Motors — Ir al inicio"
+        >
+          <img
+            class="site-header__logo"
+            src="assets/logos/logo-ezka.svg"
+            alt="EZKA Motors"
+            width="116"
+            height="45"
+          />
+        </a>
+
+        <nav class="site-header__nav" aria-label="Navegación principal">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a class="nav-link" href="#modelos">Modelos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link is-active" href="#asesoria" aria-current="page">
+                Asesoría
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#financiamiento">Financiamiento</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#talleres-repuestos">Talleres y repuestos</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#movilidad-electrica">Movilidad eléctrica</a>
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="btn btn--hero-dark btn--slanted site-header__cta"
+          data-open-modal="test-drive"
+          data-model="Skyworth EV6 II"
+        >
+          Agenda tu prueba
+        </button>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Abrir menú de navegación"
+          aria-expanded="false"
+          aria-controls="menu-movil"
+          data-drawer-open
+        >
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M3 6h18M3 12h18M3 18h18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      class="mobile-drawer"
+      id="menu-movil"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menú de navegación"
+      aria-hidden="true"
+      data-drawer
+    >
+      <div class="mobile-drawer__panel">
+        <div class="mobile-drawer__header">
+          <img
+            src="assets/logos/logo-ezka.svg"
+            alt="EZKA Motors"
+            width="96"
+            height="37"
+          />
+          <button
+            type="button"
+            class="modal-dialog__close"
+            aria-label="Cerrar menú"
+            data-drawer-close
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Navegación móvil">
+          <ul class="mobile-drawer__nav">
+            <li><a class="mobile-drawer__link" href="#modelos" data-drawer-link>Modelos</a></li>
+            <li>
+              <a
+                class="mobile-drawer__link is-active"
+                href="#asesoria"
+                data-drawer-link
+              >
+                Asesoría
+              </a>
+            </li>
+            <li>
+              <a class="mobile-drawer__link" href="#financiamiento" data-drawer-link>
+                Financiamiento
+              </a>
+            </li>
+            <li>
+              <a class="mobile-drawer__link" href="#talleres-repuestos" data-drawer-link>
+                Talleres y repuestos
+              </a>
+            </li>
+            <li>
+              <a class="mobile-drawer__link" href="#movilidad-electrica" data-drawer-link>
+                Movilidad eléctrica
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          class="btn btn--hero-dark btn--slanted"
+          data-open-modal="test-drive"
+          data-model="Skyworth EV6 II"
+          data-drawer-close
+        >
+          Agenda tu prueba
+        </button>
+      </div>
+    </div>
+
+    <main id="contenido-principal">
+      <!-- ===================================================================
+           2. Hero Slider Section — Scene 1: Skyworth EV6 II | Scene 2: BAW 212
+      ==================================================================== -->
+      <section
+        class="hero"
+        role="region"
+        aria-roledescription="carrusel"
+        aria-label="Modelos destacados de Ezka Motors"
+        data-hero-carousel
+      >
+        <div class="hero-slider__track" data-hero-track>
+          <!-- Scene 1: Skyworth EV6 II (original hero) -->
+          <div
+            class="hero-slide is-active"
+            role="group"
+            aria-roledescription="diapositiva"
+            aria-label="1 de 2: Skyworth EV6 II"
+            data-hero-slide="0"
+            data-slide-label="Escena 1 de 2: Skyworth EV6 II"
+          >
+            <div class="container">
+              <div class="hero__copy">
+                <h1 class="hero__title" id="hero-heading">
+                  Te acompañamos<br />en la ruta
+                </h1>
+                <p class="hero__subtitle">Haz tu test drive ahora</p>
+
+                <div class="hero__actions">
+                  <button
+                    type="button"
+                    class="btn btn--hero-dark btn--slanted"
+                    data-open-modal="test-drive"
+                    data-model="Skyworth EV6 II"
+                  >
+                    Agenda tu prueba
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--muted btn--slanted"
+                    data-open-modal="whatsapp"
+                    data-model="Skyworth EV6 II"
+                  >
+                    Cotiza por WhatsApp
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__stage">
+              <div class="hero__ribbon">
+                <img
+                  class="hero__brand-mark"
+                  src="assets/logos/logo-skyworth.svg"
+                  alt="Skyworth"
+                  width="269"
+                  height="83"
+                />
+              </div>
+              <div class="hero__vehicle-wrap">
+                <img
+                  class="hero__vehicle"
+                  src="assets/images/hero/hero-ev6-ii.png"
+                  alt="SUV eléctrico Skyworth EV6 II color gris metálico"
+                  width="1800"
+                  height="856"
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Scene 2: BAW 212 4x4 -->
+          <div
+            class="hero-slide"
+            role="group"
+            aria-roledescription="diapositiva"
+            aria-label="2 de 2: BAW 212"
+            aria-hidden="true"
+            inert
+            data-hero-slide="1"
+            data-slide-label="Escena 2 de 2: BAW 212"
+          >
+            <div class="container">
+              <div class="hero__copy">
+                <h2 class="hero__title">
+                  Domina la ruta<br />en el BAW 212
+                </h2>
+                <p class="hero__subtitle">Todoterreno 4x4 · 252 HP · Vadeo 850 mm</p>
+
+                <div class="hero__actions">
+                  <button
+                    type="button"
+                    class="btn btn--hero-dark btn--slanted"
+                    data-open-modal="test-drive"
+                    data-model="BAW 212"
+                    tabindex="-1"
+                  >
+                    Agenda tu prueba
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--muted btn--slanted"
+                    data-open-modal="whatsapp"
+                    data-model="BAW 212"
+                    tabindex="-1"
+                  >
+                    Cotiza por WhatsApp
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__stage">
+              <div class="hero__ribbon hero__ribbon--baw">
+                <!-- Swap with <img class="hero__brand-mark" src="assets/logos/logo-baw.svg" alt="BAW 212" /> once supplied -->
+                <div class="hero__brand-wordmark" aria-hidden="true">
+                  <span class="hero__brand-wordmark-name">BAW</span>
+                  <span class="hero__brand-wordmark-model">212</span>
+                </div>
+              </div>
+              <div class="hero__vehicle-wrap">
+                <img
+                  class="hero__vehicle"
+                  src="assets/images/models/model-baw-212.png"
+                  alt="Vehículo todoterreno BAW 212 4x4 color negro"
+                  width="940"
+                  height="444"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hero-slider__controls">
+          <button
+            type="button"
+            class="carousel-arrow"
+            aria-label="Escena anterior"
+            data-hero-prev
+          >
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M15 6l-6 6 6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <div
+            class="carousel-dots"
+            role="tablist"
+            aria-label="Seleccionar modelo destacado"
+          >
+            <button
+              type="button"
+              class="carousel-dot"
+              role="tab"
+              aria-selected="true"
+              aria-label="Escena 1: Skyworth EV6 II"
+              data-hero-dot="0"
+            ></button>
+            <button
+              type="button"
+              class="carousel-dot"
+              role="tab"
+              aria-selected="false"
+              aria-label="Escena 2: BAW 212"
+              data-hero-dot="1"
+            ></button>
+          </div>
+
+          <button
+            type="button"
+            class="carousel-arrow"
+            aria-label="Siguiente escena"
+            data-hero-next
+          >
+            <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M9 6l6 6-6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <p class="sr-only" aria-live="polite" data-hero-status></p>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           3. Three-Pillar Value Row (Asesoría, Garantía, Repuestos)
+      ==================================================================== -->
+      <section
+        class="pillars"
+        id="talleres-repuestos"
+        aria-label="Respaldo y servicios de Ezka Motors"
+      >
+        <div class="container" id="asesoria">
+          <div class="pillars__grid">
+            <article class="pillar-card">
+              <div class="pillar-card__icon-wrap" data-reveal="from-left">
+                <img
+                  class="pillar-card__icon"
+                  src="assets/icons/icon-asia-motors.svg"
+                  alt=""
+                  width="110"
+                  height="110"
+                  aria-hidden="true"
+                />
+              </div>
+              <h2 class="pillar-card__title" data-reveal="zoom-in" data-reveal-delay="1">
+                Respaldo Asia Motors
+              </h2>
+              <p class="pillar-card__body" data-reveal="fade-up" data-reveal-delay="2">
+                Contamos con el respaldo de Asia Motors en Ecuador, ofreciendo
+                acompañamiento cercano, transparencia y confianza en cada etapa de tu
+                compra.
+              </p>
+              <!-- Temporarily hidden while awaiting client content; remove `hidden` to restore -->
+              <button
+                type="button"
+                class="btn btn--gradient btn--compact pillar-card__cta"
+                data-open-modal="pillar"
+                data-pillar-id="respaldo"
+                hidden
+              >
+                Ver más
+              </button>
+            </article>
+
+            <article class="pillar-card">
+              <div
+                class="pillar-card__icon-wrap"
+                data-reveal="fade-up"
+                data-reveal-delay="1"
+              >
+                <img
+                  class="pillar-card__icon"
+                  src="assets/icons/icon-garantia.svg"
+                  alt=""
+                  width="112"
+                  height="96"
+                  aria-hidden="true"
+                />
+              </div>
+              <h2 class="pillar-card__title" data-reveal="zoom-in" data-reveal-delay="2">
+                Garantía
+              </h2>
+              <p class="pillar-card__body" data-reveal="fade-up" data-reveal-delay="3">
+                Protege tu inversión con cobertura oficial de fábrica para el tren
+                motriz, batería y componentes clave, con atención directa en nuestros
+                centros.
+              </p>
+              <!-- Temporarily hidden while awaiting client content; remove `hidden` to restore -->
+              <button
+                type="button"
+                class="btn btn--dark btn--compact pillar-card__cta"
+                data-open-modal="pillar"
+                data-pillar-id="garantia"
+                hidden
+              >
+                Ver más
+              </button>
+            </article>
+
+            <article class="pillar-card">
+              <div
+                class="pillar-card__icon-wrap"
+                data-reveal="from-right"
+                data-reveal-delay="2"
+              >
+                <img
+                  class="pillar-card__icon"
+                  src="assets/icons/icon-repuestos.svg"
+                  alt=""
+                  width="96"
+                  height="95"
+                  aria-hidden="true"
+                />
+              </div>
+              <h2 class="pillar-card__title" data-reveal="zoom-in" data-reveal-delay="3">
+                Repuestos
+              </h2>
+              <p class="pillar-card__body" data-reveal="fade-up" data-reveal-delay="4">
+                Stock local de repuestos originales y talleres especializados con
+                técnicos certificados para mantener tu vehículo siempre en óptimas
+                condiciones.
+              </p>
+              <!-- Temporarily hidden while awaiting client content; remove `hidden` to restore -->
+              <button
+                type="button"
+                class="btn btn--dark btn--compact pillar-card__cta"
+                data-open-modal="pillar"
+                data-pillar-id="repuestos"
+                hidden
+              >
+                Ver más
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. "¿Cómo es tu ruta?" Full-Bleed Showcase Carousel
+      ==================================================================== -->
+      <section class="route-section" aria-labelledby="ruta-heading">
+        <div class="container route-section__header">
+          <h2
+            class="section-heading section-heading--dark"
+            id="ruta-heading"
+            data-reveal="zoom-in"
+          >
+            ¿Cómo es tu ruta?
+          </h2>
+        </div>
+
+        <div
+          class="route-carousel"
+          role="region"
+          aria-roledescription="carrusel"
+          aria-label="Destacados por tipo de ruta"
+          data-route-carousel
+        >
+          <div class="route-carousel__viewport" data-reveal="from-right">
+            <figure class="route-slide is-active" data-route-slide="0">
+              <img
+                class="route-slide__image"
+                src="assets/images/route/route-baw-212.jpg"
+                alt="Dos vehículos todoterreno BAW 212 4x4 en pradera de montaña al amanecer"
+                width="1600"
+                height="1068"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure class="route-slide" data-route-slide="1" aria-hidden="true">
+              <img
+                class="route-slide__image"
+                src="assets/images/faq/faq-ev6-origin.jpg"
+                alt="Skyworth EV6 II eléctrico listo para recorridos urbanos y de carretera"
+                width="1000"
+                height="647"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+
+          <div class="container route-callout-wrap">
+            <div
+              class="route-callout"
+              aria-live="polite"
+              data-reveal="from-left"
+              data-reveal-delay="1"
+            >
+              <h3
+                class="route-callout__title"
+                data-route-title
+                data-reveal="zoom-in"
+                data-reveal-delay="2"
+              >
+                Fuera del asfalto
+              </h3>
+              <p class="route-callout__subtitle" data-route-subtitle>BAW 212 / 4x4</p>
+              <button
+                type="button"
+                class="btn btn--dark btn--compact route-callout__cta"
+                data-open-modal="model"
+                data-model-id="baw-212"
+                data-route-cta
+              >
+                Ver modelo
+              </button>
+            </div>
+
+            <div
+              class="carousel-dots"
+              role="tablist"
+              aria-label="Seleccionar tipo de ruta"
+            >
+              <button
+                type="button"
+                class="carousel-dot"
+                role="tab"
+                aria-selected="true"
+                aria-label="Ver ruta 1: Fuera del asfalto — BAW 212 4x4"
+                data-route-dot="0"
+              ></button>
+              <button
+                type="button"
+                class="carousel-dot"
+                role="tab"
+                aria-selected="false"
+                aria-label="Ver ruta 2: Ciudad y carretera — Skyworth EV6 II"
+                data-route-dot="1"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5. Model Comparison Grid (EV6 II & BAW 212)
+      ==================================================================== -->
+      <section class="models-section" id="modelos" aria-label="Comparativa de modelos">
+        <div class="container">
+          <div class="models-grid">
+            <!-- EV6 II -->
+            <article class="model-card">
+              <div class="model-card__stage" data-reveal="from-left">
+                <img
+                  class="model-card__image"
+                  src="assets/images/models/model-ev6-ii.png"
+                  alt="Skyworth EV6 II color blanco perla en vista lateral tres cuartos"
+                  width="835"
+                  height="365"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="model-card__content">
+                <h2 class="model-card__name" data-reveal="zoom-in" data-reveal-delay="1">
+                  EV6 II
+                </h2>
+                <ul class="model-card__specs" data-reveal="fade-up" data-reveal-delay="2">
+                  <li class="model-card__price">Desde $26.990 + IVA</li>
+                  <li>430 km / 170 kW</li>
+                  <li>Maletero desde 467 L</li>
+                </ul>
+                <div class="model-card__actions" data-reveal="fade-up" data-reveal-delay="3">
+                  <button
+                    type="button"
+                    class="btn btn--dark"
+                    data-open-modal="test-drive"
+                    data-model="Skyworth EV6 II"
+                  >
+                    Agenda tu prueba
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--muted"
+                    data-open-modal="whatsapp"
+                    data-model="Skyworth EV6 II"
+                  >
+                    Cotiza por WhatsApp
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- BAW 212 -->
+            <article class="model-card">
+              <div class="model-card__stage" data-reveal="from-right">
+                <img
+                  class="model-card__image"
+                  src="assets/images/models/model-baw-212.png"
+                  alt="BAW 212 4x4 color negro en vista lateral tres cuartos"
+                  width="940"
+                  height="444"
+                  loading="lazy"
+                />
+              </div>
+
+              <div class="model-card__content">
+                <h2 class="model-card__name" data-reveal="zoom-in" data-reveal-delay="1">
+                  BAW 212
+                </h2>
+                <ul class="model-card__specs" data-reveal="fade-up" data-reveal-delay="2">
+                  <li class="model-card__price">Desde $54.990 + IVA</li>
+                  <li>252 HP / 410 N·m</li>
+                  <li>Vadeo 850 mm</li>
+                </ul>
+                <div class="model-card__actions" data-reveal="fade-up" data-reveal-delay="3">
+                  <button
+                    type="button"
+                    class="btn btn--dark"
+                    data-open-modal="test-drive"
+                    data-model="BAW 212"
+                  >
+                    Agenda tu prueba
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn--muted"
+                    data-open-modal="whatsapp"
+                    data-model="BAW 212"
+                  >
+                    Cotiza por WhatsApp
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           6. "Agenda tu cita" Steps Banner
+      ==================================================================== -->
+      <section class="agenda-section" id="agenda-cita" aria-labelledby="agenda-heading">
+        <div class="container agenda-section__header">
+          <h2 class="section-heading" id="agenda-heading" data-reveal="zoom-in">
+            Agenda tu cita
+          </h2>
+        </div>
+
+        <div class="agenda-band-outer">
+          <div class="agenda-band" data-reveal="from-right">
+            <ol class="agenda-steps">
+              <li class="agenda-step" data-reveal="fade-up" data-reveal-delay="1">
+                <span class="agenda-step__number" aria-hidden="true">1</span>
+                <p class="agenda-step__label">Elige modelo y día.</p>
+              </li>
+              <li class="agenda-step" data-reveal="fade-up" data-reveal-delay="2">
+                <span class="agenda-step__number" aria-hidden="true">2</span>
+                <p class="agenda-step__label">Te confirmamos.</p>
+              </li>
+              <li class="agenda-step" data-reveal="fade-up" data-reveal-delay="3">
+                <span class="agenda-step__number" aria-hidden="true">3</span>
+                <p class="agenda-step__label">Ven con tu licencia.</p>
+              </li>
+            </ol>
+
+            <button
+              type="button"
+              class="btn btn--dark btn--compact agenda-band__cta"
+              data-open-modal="test-drive"
+              data-model="Skyworth EV6 II"
+              data-reveal="fade-up"
+              data-reveal-delay="4"
+            >
+              Elige el día
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           7. Editorial Split Sections (EV Guide & Financing)
+      ==================================================================== -->
+      <section
+        class="editorial-section"
+        id="movilidad-electrica"
+        aria-labelledby="electrico-heading"
+      >
+        <div class="editorial-split">
+          <div class="editorial-split__content">
+            <h2
+              class="editorial-split__title"
+              id="electrico-heading"
+              data-reveal="zoom-in"
+            >
+              ¿Tu primer eléctrico?
+            </h2>
+            <p
+              class="editorial-split__copy"
+              data-reveal="fade-up"
+              data-reveal-delay="1"
+            >
+              Vive la eco-movilidad. Te explicamos la carga, la autonomía y el uso
+              diario.
+            </p>
+            <button
+              type="button"
+              class="btn btn--dark btn--compact editorial-split__cta"
+              data-open-modal="guide"
+              data-reveal="fade-up"
+              data-reveal-delay="2"
+            >
+              Ver guía
+            </button>
+          </div>
+
+          <div
+            class="editorial-split__media editorial-split__media--slant-left"
+            data-reveal="from-right"
+          >
+            <img
+              class="editorial-split__image"
+              src="assets/images/editorial/editorial-ev-charging.jpg"
+              alt="Persona conectando el cargador a un vehículo eléctrico"
+              width="1200"
+              height="801"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="editorial-section"
+        id="financiamiento"
+        aria-labelledby="pagar-heading"
+      >
+        <div class="editorial-split editorial-split--reversed">
+          <div
+            class="editorial-split__media editorial-split__media--slant-right"
+            data-reveal="from-left"
+          >
+            <img
+              class="editorial-split__image"
+              src="assets/images/editorial/editorial-financing.jpg"
+              alt="Asesor comercial de Ezka Motors estrechando la mano a clientes en showroom"
+              width="1800"
+              height="1013"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="editorial-split__content">
+            <h2
+              class="editorial-split__title"
+              id="pagar-heading"
+              data-reveal="zoom-in"
+            >
+              Elige cómo pagar
+            </h2>
+            <p
+              class="editorial-split__copy"
+              data-reveal="fade-up"
+              data-reveal-delay="1"
+            >
+              Contado o crédito. Tu auto usado puede ser parte de pago.
+            </p>
+            <button
+              type="button"
+              class="btn btn--dark btn--compact editorial-split__cta"
+              data-open-modal="financing"
+              data-reveal="fade-up"
+              data-reveal-delay="2"
+            >
+              Cotiza ahora
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           8. Lower Continuous Gradient Band (FAQ + Quito Showroom + Footer)
+      ==================================================================== -->
+      <div class="lower-band">
+        <!-- FAQ 3-Card Carousel -->
+        <section
+          class="faq-section"
+          id="preguntas-frecuentes"
+          aria-label="Preguntas frecuentes"
+        >
+          <div class="container" data-faq-carousel>
+            <div class="faq-grid" data-faq-grid aria-live="polite">
+              <article class="faq-card">
+                <div class="faq-card__media" data-reveal="from-left">
+                  <img
+                    class="faq-card__image"
+                    src="assets/images/faq/faq-ev6-range.jpg"
+                    alt="Conductora sonriendo al volante del Skyworth EV6 II"
+                    width="1000"
+                    height="562"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="faq-card__body">
+                  <h2
+                    class="faq-card__question"
+                    data-reveal="zoom-in"
+                    data-reveal-delay="1"
+                  >
+                    ¿Qué autonomía tiene el EV6 II?
+                  </h2>
+                  <p
+                    class="faq-card__answer"
+                    data-reveal="fade-up"
+                    data-reveal-delay="1"
+                  >
+                    430 km.
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn--dark btn--compact faq-card__cta"
+                    data-open-modal="faq"
+                    data-faq-id="autonomia"
+                    data-reveal="fade-up"
+                    data-reveal-delay="2"
+                  >
+                    Ver más
+                  </button>
+                </div>
+              </article>
+
+              <article class="faq-card">
+                <div
+                  class="faq-card__media"
+                  data-reveal="fade-up"
+                  data-reveal-delay="1"
+                >
+                  <img
+                    class="faq-card__image"
+                    src="assets/images/faq/faq-ev6-origin.jpg"
+                    alt="Vista posterior tres cuartos del SUV eléctrico Skyworth EV6 II"
+                    width="1000"
+                    height="647"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="faq-card__body">
+                  <h2
+                    class="faq-card__question"
+                    data-reveal="zoom-in"
+                    data-reveal-delay="2"
+                  >
+                    ¿De donde vienen los vehículos?
+                  </h2>
+                  <p
+                    class="faq-card__answer"
+                    data-reveal="fade-up"
+                    data-reveal-delay="2"
+                  >
+                    China, importa Asia Motors
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn--dark btn--compact faq-card__cta"
+                    data-open-modal="faq"
+                    data-faq-id="origen"
+                    data-reveal="fade-up"
+                    data-reveal-delay="3"
+                  >
+                    Ver más
+                  </button>
+                </div>
+              </article>
+
+              <article class="faq-card">
+                <div
+                  class="faq-card__media"
+                  data-reveal="from-right"
+                  data-reveal-delay="2"
+                >
+                  <img
+                    class="faq-card__image"
+                    src="assets/images/faq/faq-ev6-battery.jpg"
+                    alt="Técnico revisando el compartimiento eléctrico del Skyworth EV6 II"
+                    width="1600"
+                    height="1067"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="faq-card__body">
+                  <h2
+                    class="faq-card__question"
+                    data-reveal="zoom-in"
+                    data-reveal-delay="3"
+                  >
+                    ¿Qué tipo de batería usa?
+                  </h2>
+                  <p
+                    class="faq-card__answer"
+                    data-reveal="fade-up"
+                    data-reveal-delay="3"
+                  >
+                    Litio ternario de 54,75 kWh.
+                  </p>
+                  <button
+                    type="button"
+                    class="btn btn--dark btn--compact faq-card__cta"
+                    data-open-modal="faq"
+                    data-faq-id="bateria"
+                    data-reveal="fade-up"
+                    data-reveal-delay="4"
+                  >
+                    Ver más
+                  </button>
+                </div>
+              </article>
+            </div>
+
+            <div
+              class="carousel-dots carousel-dots--inverse"
+              role="tablist"
+              aria-label="Páginas de preguntas frecuentes"
+            >
+              <button
+                type="button"
+                class="carousel-dot"
+                role="tab"
+                aria-selected="true"
+                aria-label="Preguntas frecuentes página 1"
+                data-faq-dot="0"
+              ></button>
+              <button
+                type="button"
+                class="carousel-dot"
+                role="tab"
+                aria-selected="false"
+                aria-label="Preguntas frecuentes página 2"
+                data-faq-dot="1"
+              ></button>
+              <button
+                type="button"
+                class="carousel-dot"
+                role="tab"
+                aria-selected="false"
+                aria-label="Preguntas frecuentes página 3"
+                data-faq-dot="2"
+              ></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quito Showroom & Map -->
+        <section
+          class="showroom-section"
+          id="visitanos"
+          aria-labelledby="quito-heading"
+        >
+          <div class="container showroom-grid">
+            <div class="showroom-info">
+              <h2
+                class="showroom-info__heading"
+                id="quito-heading"
+                data-reveal="zoom-in"
+              >
+                Visítanos en Quito.
+              </h2>
+
+              <div
+                class="showroom-info__details"
+                data-reveal="fade-up"
+                data-reveal-delay="1"
+              >
+                <div>
+                  <p>
+                    Av. Eloy Alfaro y 6 de Diciembre, Edificio Monasterio, planta
+                    baja, Quito.
+                  </p>
+                  <p>T. <a href="tel:+593997470225">099 747 0225.</a></p>
+                  <p>
+                    <a
+                      class="showroom-info__email"
+                      href="mailto:ventas@ezkamotors.com"
+                    >
+                      ventas@ezkamotors.com.
+                    </a>
+                  </p>
+                </div>
+
+                <div>
+                  <p class="showroom-info__hours-title">Horarios de atención:</p>
+                  <p>De lunes a viernes, de 09h00 a 18h00</p>
+                  <p>Sábados, de 10h00 a 13h00</p>
+                </div>
+              </div>
+
+              <div
+                class="showroom-info__actions"
+                data-reveal="fade-up"
+                data-reveal-delay="2"
+              >
+                <button
+                  type="button"
+                  class="btn btn--dark btn--compact"
+                  data-open-modal="test-drive"
+                  data-model="Skyworth EV6 II"
+                >
+                  Agenda una cita
+                </button>
+                <a
+                  class="btn btn--light btn--compact"
+                  href="https://www.google.com/maps/dir/?api=1&destination=-0.18673463670402088,-78.47966124421569&travelmode=driving"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Cómo llegar en Google Maps al Showroom Ezka Motors Quito"
+                >
+                  <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 2.5a6.5 6.5 0 0 1 6.5 6.5c0 4.5-6.5 12.5-6.5 12.5S5.5 13.5 5.5 9A6.5 6.5 0 0 1 12 2.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.9" />
+                  </svg>
+                  Cómo llegar
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Google Maps preview with built-in driving directions -->
+            <div class="showroom-map" data-reveal="from-right">
+              <iframe
+                class="showroom-map__iframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d296.5434459398323!2d-78.47966124421569!3d-0.18673463670402088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d59a7eb954779b%3A0xc49d63edfa20289c!2sMonasterio%20Plaza%2C%20Gral.%20Jose%20Eloy%20Alfaro%20Delgado%2C%20N33-231%2C%20170505%20Quito!5e0!3m2!1sen!2sec!4v1797961578542!5m2!1sen!2sec"
+                width="600"
+                height="450"
+                title="Mapa interactivo de Google Maps — Showroom Ezka Motors Quito en Edificio Monasterio Plaza"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer" aria-label="Pie de página">
+          <div class="container container--wide site-footer__inner">
+            <a href="#inicio" aria-label="Ezka Motors — Volver arriba">
+              <img
+                class="site-footer__logo"
+                src="assets/logos/logo-ezka-footer.svg"
+                alt="EZKA Motors"
+                width="128"
+                height="49"
+                loading="lazy"
+              />
+            </a>
+
+            <nav class="site-footer__nav" aria-label="Navegación del pie de página">
+              <ul class="nav-list">
+                <li class="nav-item">
+                  <a class="nav-link" href="#modelos">Modelos</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link is-active" href="#asesoria">Asesoría</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#financiamiento">Financiamiento</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#talleres-repuestos">
+                    Talleres y repuestos
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="#movilidad-electrica">
+                    Movilidad eléctrica
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <div class="site-footer__social" aria-label="Redes sociales de Ezka Motors">
+              <button
+                type="button"
+                class="social-link"
+                aria-label="Cotizar por WhatsApp"
+                data-open-modal="whatsapp"
+                data-model="Consulta general"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M20.5 11.8a8.5 8.5 0 0 1-12.5 7.5L3.5 20.5l1.3-4.3A8.5 8.5 0 1 1 20.5 11.8Z"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M9.4 8.9c-.2-.4-.4-.4-.7-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.5 1 3 .8 3.5.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4l-1.8-.9c-.2-.1-.4-.1-.6.1-.2.2-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="social-link"
+                aria-label="Instagram de Ezka Motors"
+                data-open-modal="social"
+                data-network="Instagram"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect
+                    x="3.5"
+                    y="3.5"
+                    width="17"
+                    height="17"
+                    rx="4.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  />
+                  <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8" />
+                  <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                class="social-link"
+                aria-label="TikTok de Ezka Motors"
+                data-open-modal="social"
+                data-network="TikTok"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M14.5 4v10.2a3.3 3.3 0 1 1-2.5-3.2V8.2a6 6 0 1 0 5 5.9V8.8a6.7 6.7 0 0 0 3.5 1V7.2a4.1 4.1 0 0 1-3.5-3.2h-2.5Z"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         Accessible Interactive Demo Modal Shell
+    ====================================================================== -->
+    <div
+      class="modal-backdrop"
+      id="ezka-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-hidden="true"
+      data-modal-backdrop
+    >
+      <div class="modal-dialog" data-modal-dialog>
+        <div class="modal-dialog__accent" aria-hidden="true"></div>
+        <div class="modal-dialog__header">
+          <div>
+            <span class="modal-dialog__eyebrow" data-modal-eyebrow>Ezka Motors</span>
+            <h2 class="modal-dialog__title" id="modal-title" data-modal-title>
+              Detalle
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="modal-dialog__close"
+            aria-label="Cerrar ventana"
+            data-modal-close
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-dialog__body" data-modal-body></div>
+      </div>
+    </div>
+
+    <!-- Modular vanilla JS (deferred in strict dependency order for file:// & HTTP) -->
+    <script defer src="scripts/data.js"></script>
+    <script defer src="scripts/animations.js"></script>
+    <script defer src="scripts/carousels.js"></script>
+    <script defer src="scripts/modals.js"></script>
+    <script defer src="scripts/main.js"></script>
+  </body>
+</html>

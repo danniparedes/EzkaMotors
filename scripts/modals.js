@@ -508,6 +508,14 @@
             <button type="button" class="btn btn--dark" data-switch-modal="test-drive">
               Agenda una cita
             </button>
+            <a
+              class="btn btn--muted"
+              href="${escapeHtml(s.directionsUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cómo llegar
+            </a>
           </div>
         `
       );

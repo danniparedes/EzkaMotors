@@ -65,11 +65,47 @@
     #6a46c8 100%
   );
 
+  /* Tileable 90deg spectra used by seamless GPU-composited gradient-flow
+     overlays in styles/animations.css (0% and 100% match so repeat-x tiles
+     loop infinitely with zero seam or pause) */
+  --gradient-hero-ribbon-flow: linear-gradient(
+    90deg,
+    #6a46c8 0%,
+    #3d50b6 16%,
+    #0e6fa3 34%,
+    #1cb0cf 50%,
+    #63d5e2 64%,
+    #1cb0cf 78%,
+    #3d50b6 90%,
+    #6a46c8 100%
+  );
+
+  --gradient-hero-ribbon-baw-flow: linear-gradient(
+    90deg,
+    #63d5e2 0%,
+    #1cb0cf 16%,
+    #0e6fa3 34%,
+    #3d50b6 50%,
+    #7249cf 64%,
+    #3d50b6 78%,
+    #1cb0cf 90%,
+    #63d5e2 100%
+  );
+
   --gradient-cta-featured: linear-gradient(
     95deg,
     #7d46c8 0%,
     #1b62a5 52%,
     #0093b5 100%
+  );
+
+  --gradient-cta-featured-flow: linear-gradient(
+    90deg,
+    #7d46c8 0%,
+    #1b62a5 26%,
+    #00a6c4 52%,
+    #1b62a5 76%,
+    #7d46c8 100%
   );
 
   --gradient-route-card: linear-gradient(
@@ -79,6 +115,46 @@
     #0b8ab5 72%,
     #53c6d6 100%
   );
+
+  /* High-contrast violet-cobalt-cyan wave that reads clearly while keeping
+     white route headlines and subtitles legible across the entire cycle */
+  --gradient-route-card-flow: linear-gradient(
+    90deg,
+    #6445c4 0%,
+    #1a4991 20%,
+    #0b7ea8 40%,
+    #1ca7c6 55%,
+    #0b7ea8 70%,
+    #3a46ad 86%,
+    #6445c4 100%
+  );
+
+  --gradient-agenda-base: linear-gradient(
+    115deg,
+    #007ea8 0%,
+    #094589 48%,
+    #0a4e93 100%
+  );
+
+  --gradient-agenda-flow: linear-gradient(
+    90deg,
+    rgba(132, 80, 224, 0.72) 0%,
+    rgba(15, 78, 152, 0.22) 24%,
+    rgba(56, 196, 218, 0.78) 52%,
+    rgba(15, 78, 152, 0.22) 76%,
+    rgba(132, 80, 224, 0.72) 100%
+  );
+
+  --gradient-agenda-aurora: radial-gradient(
+      ellipse 46% 62% at 72% 55%,
+      rgba(138, 86, 228, 0.78) 0%,
+      rgba(138, 86, 228, 0) 68%
+    ),
+    radial-gradient(
+      ellipse 44% 58% at 30% 62%,
+      rgba(74, 204, 222, 0.74) 0%,
+      rgba(74, 204, 222, 0) 68%
+    );
 
   --gradient-agenda-band: radial-gradient(
       ellipse 70% 85% at 88% 95%,
@@ -90,7 +166,41 @@
       rgba(74, 198, 216, 0.85) 0%,
       rgba(74, 198, 216, 0) 65%
     ),
-    linear-gradient(115deg, #007ea8 0%, #094589 48%, #0a4e93 100%);
+    var(--gradient-agenda-base);
+
+  --gradient-lower-base: linear-gradient(
+    172deg,
+    #014c76 0%,
+    #046495 26%,
+    #087db3 56%,
+    #0089b4 78%,
+    #0062b8 100%
+  );
+
+  --gradient-lower-flow: linear-gradient(
+    90deg,
+    rgba(126, 76, 210, 0.56) 0%,
+    rgba(8, 125, 179, 0.14) 26%,
+    rgba(78, 206, 222, 0.62) 54%,
+    rgba(8, 125, 179, 0.14) 78%,
+    rgba(126, 76, 210, 0.56) 100%
+  );
+
+  --gradient-lower-aurora: radial-gradient(
+      ellipse 46% 30% at 28% 46%,
+      rgba(132, 80, 218, 0.74) 0%,
+      rgba(132, 80, 218, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 48% 28% at 74% 20%,
+      rgba(89, 206, 220, 0.78) 0%,
+      rgba(89, 206, 220, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 50% 30% at 32% 72%,
+      rgba(78, 204, 220, 0.78) 0%,
+      rgba(78, 204, 220, 0) 70%
+    );
 
   --gradient-lower-band: radial-gradient(
       ellipse 56% 36% at 12% 48%,
@@ -107,24 +217,18 @@
       rgba(74, 200, 216, 0.92) 0%,
       rgba(74, 200, 216, 0) 70%
     ),
-    linear-gradient(
-      172deg,
-      #014c76 0%,
-      #046495 26%,
-      #087db3 56%,
-      #0089b4 78%,
-      #0062b8 100%
-    );
+    var(--gradient-lower-base);
 
   /* -------------------------------------------------------------------------
    * Typography Scale
-   * When switching to local designer font files, drop them into
-   * `assets/fonts/`, declare @font-face rules in `styles/fonts.css`, and
-   * prepend the registered family names below.
+   * Bliss Pro, Manrope, and Source Sans Variable are served locally from
+   * `assets/fonts/` via `styles/fonts.css`. Archivo Black loads via Google
+   * Fonts until a local file is supplied.
    * ---------------------------------------------------------------------- */
   --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
-  --font-sans: 'Source Sans 3', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Bliss Pro', 'Source Sans Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-nav: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Source Sans Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
 
   --text-hero: clamp(2.125rem, 3.8vw, 3.0625rem);
   --text-hero-sub: clamp(1.25rem, 2.2vw, 1.75rem);
@@ -172,6 +276,17 @@
   --duration-fast: 160ms;
   --duration-base: 240ms;
   --duration-slow: 360ms;
+  /* Extended entrance pacing tuned for deliberate scroll & hero reveals */
+  --duration-reveal-content: 750ms;
+  --duration-reveal-title: 850ms;
+  --duration-reveal-media: 950ms;
+  --reveal-stagger: 110ms;
+  --reveal-distance-x: 40px;
+  --reveal-distance-y: 20px;
+  --reveal-zoom-scale: 0.9;
+  /* Ambient gradient-shift pacing for brand gradient boxes and bands */
+  --duration-gradient-shift: 6s;
+  --duration-gradient-ambient: 8s;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }

@@ -283,17 +283,28 @@
   }
 
   /**
-   * Creates a single FAQ article card node using safe DOM APIs.
+   * Creates a single FAQ article card node using safe DOM APIs, applying
+   * side-aware entrance animation attributes matching the card's column position.
    *
    * @param {object} item - FAQ item definition from `EzkaApp.data.FAQ_PAGES`.
+   * @param {number} columnIndex - Zero-based column position (0: left, 1: center, 2: right).
    * @returns {HTMLElement} Constructed `.faq-card` element.
    */
-  function buildFaqCard(item) {
+  function buildFaqCard(item, columnIndex) {
+    const mediaReveal =
+      columnIndex === 0
+        ? 'from-left'
+        : columnIndex === 2
+          ? 'from-right'
+          : 'fade-up';
+    const staggerStep = String(columnIndex + 1);
+
     const article = document.createElement('article');
     article.className = 'faq-card';
 
     const media = document.createElement('div');
     media.className = 'faq-card__media';
+    media.setAttribute('data-reveal', mediaReveal);
 
     const img = document.createElement('img');
     img.className = 'faq-card__image';
@@ -309,10 +320,14 @@
 
     const heading = document.createElement('h2');
     heading.className = 'faq-card__question';
+    heading.setAttribute('data-reveal', 'zoom-in');
+    heading.setAttribute('data-reveal-delay', staggerStep);
     heading.textContent = item.question;
 
     const answer = document.createElement('p');
     answer.className = 'faq-card__answer';
+    answer.setAttribute('data-reveal', 'fade-up');
+    answer.setAttribute('data-reveal-delay', staggerStep);
     answer.textContent = item.shortAnswer;
 
     const btn = document.createElement('button');
@@ -320,6 +335,8 @@
     btn.className = 'btn btn--dark btn--compact faq-card__cta';
     btn.setAttribute('data-open-modal', 'faq');
     btn.setAttribute('data-faq-id', item.id);
+    btn.setAttribute('data-reveal', 'fade-up');
+    btn.setAttribute('data-reveal-delay', String(Math.min(columnIndex + 2, 4)));
     btn.textContent = 'Ver más';
 
     body.append(heading, answer, btn);
@@ -361,11 +378,15 @@
       });
 
       const fragment = document.createDocumentFragment();
-      items.forEach((item) => {
-        fragment.appendChild(buildFaqCard(item));
+      items.forEach((item, idx) => {
+        fragment.appendChild(buildFaqCard(item, idx));
       });
 
       grid.replaceChildren(fragment);
+
+      if (EzkaApp.animations) {
+        EzkaApp.animations.animateContainer(grid);
+      }
     }
 
     dots.forEach((dot) => {

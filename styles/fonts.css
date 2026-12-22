@@ -1,36 +1,70 @@
 /**
  * @file styles/fonts.css
- * @description Local @font-face declarations for designer-supplied brand fonts.
- * Place webfont files (.woff2, .woff, .ttf, or .otf) inside `assets/fonts/`,
- * register each weight below, and reference the family names in
- * `styles/tokens.css` (--font-display, --font-nav, --font-sans).
+ * @description Local @font-face declarations for the designer-supplied Ezka Motors
+ * brand typefaces located in `assets/fonts/`:
+ * - Bliss Pro (ExtraLight 200, Light 300, Bold 700, Heavy 900)
+ * - Manrope (variable 200-800)
+ * - Source Sans Variable (variable 200-900)
  *
  * Note: Paths inside CSS are resolved relative to `styles/`, so local font
  * files are referenced via `../assets/fonts/<filename>`.
+ * Archivo Black (display headings) continues loading from Google Fonts until
+ * a local font file is supplied.
  */
 
-/*
- * Example — Display / Headline typeface:
- *
- * @font-face {
- *   font-family: 'EzkaDisplay';
- *   src:
- *     url('../assets/fonts/ezka-display-black.woff2') format('woff2'),
- *     url('../assets/fonts/ezka-display-black.ttf') format('truetype');
- *   font-weight: 900;
- *   font-style: normal;
- *   font-display: swap;
- * }
- *
- * Example — Body / UI typeface (repeat per weight: 300, 400, 600, 700):
- *
- * @font-face {
- *   font-family: 'EzkaSans';
- *   src:
- *     url('../assets/fonts/ezka-sans-regular.woff2') format('woff2'),
- *     url('../assets/fonts/ezka-sans-regular.ttf') format('truetype');
- *   font-weight: 400;
- *   font-style: normal;
- *   font-display: swap;
- * }
- */
+/* ---------------------------------------------------------------------------
+ * Bliss Pro — Subheadings, Cards, Steps, FAQ & CTA Buttons
+ * ------------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Bliss Pro';
+  src: url('../assets/fonts/bliss-pro-extra-light.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bliss Pro';
+  src: url('../assets/fonts/bliss-pro-light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bliss Pro';
+  src: url('../assets/fonts/bliss-pro-bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bliss Pro';
+  src: url('../assets/fonts/blisspro_heavy.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------------------
+ * Manrope — Navigation, Hero Subheading & Step Numerals (Variable 200-800)
+ * ------------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Manrope';
+  src: url('../assets/fonts/Manrope-VariableFont_wght.ttf') format('truetype');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------------------
+ * Source Sans Variable — Body Copy, Specs & Forms (Variable 200-900)
+ * ------------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Source Sans Variable';
+  src: url('../assets/fonts/SourceSansVariable-Roman.otf') format('opentype');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}

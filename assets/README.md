@@ -6,7 +6,7 @@ Place designer-supplied files into the matching folders below. Replacing an exis
 
 ```text
 assets/
-├── fonts/                     # Designer typography (.woff2, .woff, .ttf, .otf)
+├── fonts/                     # Designer typography (Bliss Pro, Manrope, Source Sans Variable)
 ├── logos/                     # Brand wordmarks & partner marks (.svg, .png)
 ├── icons/                     # Value-pillar & UI icons (.svg)
 └── images/
@@ -18,6 +18,18 @@ assets/
     └── showroom/              # Quito showroom map & location photos
 ```
 
+## Active Local Fonts (`assets/fonts/`)
+
+Registered in `styles/fonts.css` and mapped in `styles/tokens.css`:
+
+| Family | File(s) | Weight(s) | Used For |
+| --- | --- | --- | --- |
+| `Bliss Pro` | `bliss-pro-extra-light.ttf`, `bliss-pro-light.ttf`, `bliss-pro-bold.ttf`, `blisspro_heavy.otf` | 200, 300, 700, 900 | Pillars, cards, steps, FAQ headings/answers, CTA buttons |
+| `Manrope` | `Manrope-VariableFont_wght.ttf` | 200–800 (variable) | Navigation links, hero subtitle, step numerals |
+| `Source Sans Variable` | `SourceSansVariable-Roman.otf` | 200–900 (variable) | Body copy, vehicle specs, showroom details, forms |
+
+*Note: `Archivo Black` (display section titles) still loads via Google Fonts until a local font file is dropped into `assets/fonts/`.*
+
 ## Drop-in File Map
 
 | Folder | Current File | Used In |
@@ -28,19 +40,15 @@ assets/
 | `assets/icons/` | `icon-asia-motors.svg` | Value pillar — Respaldo Asia Motors |
 | `assets/icons/` | `icon-garantia.svg` | Value pillar — Garantía |
 | `assets/icons/` | `icon-repuestos.svg` | Value pillar — Repuestos |
-| `assets/images/hero/` | `hero-ev6-ii.png` | Hero slider — Scene 1 (Skyworth EV6 II) |
+| `assets/images/hero/` | `hero-ev6-ii.png` (`1800×856`) | Hero slider — Scene 1 (Skyworth EV6 II, exported from `Skyworth.psd`) |
 | `assets/images/route/` | `route-baw-212.jpg` | "¿Cómo es tu ruta?" slide 1 |
-| `assets/images/models/` | `model-ev6-ii.png` | Model comparison — EV6 II |
-| `assets/images/models/` | `model-baw-212.png` | Model comparison & Hero slider — Scene 2 (BAW 212) |
+| `assets/images/models/` | `model-ev6-ii.png` (`835×365`) | Model comparison — EV6 II |
+| `assets/images/models/` | `model-baw-212.png` (`940×444`) | Model comparison & Hero slider — Scene 2 (BAW 212) |
 | `assets/images/editorial/` | `editorial-ev-charging.jpg` | "¿Tu primer eléctrico?" split |
-| `assets/images/editorial/` | `editorial-financing.jpg` | "Elige cómo pagar" split |
+| `assets/images/editorial/` | `editorial-financing.jpg` (`1800×1013`) | "Elige cómo pagar" split (optimized from `Car service.jpg`) |
 | `assets/images/faq/` | `faq-ev6-range.jpg` | FAQ card 1 (Autonomía) |
 | `assets/images/faq/` | `faq-ev6-origin.jpg` | FAQ card 2 (Origen) & Route slide 2 |
-| `assets/images/faq/` | `faq-ev6-battery.jpg` | FAQ card 3 (Batería) |
-| `assets/images/showroom/` | `quito-showroom-map.jpg` | "Visítanos en Quito." map |
+| `assets/images/faq/` | `faq-ev6-battery.jpg` (`1600×1067`) | FAQ card 3 (Batería, optimized from `ki-hybrid-engine.jpg`) |
+| `assets/images/showroom/` | `quito-showroom-map.jpg` | Static backup map (active section uses live Google Maps embed) |
 
-## Adding Local Fonts
-
-1. Drop the designer's font files (`.woff2`, `.woff`, `.ttf`, or `.otf`) into `assets/fonts/`.
-2. Declare each weight with `@font-face` in `styles/fonts.css`.
-3. Update `--font-display`, `--font-nav`, and `--font-sans` in `styles/tokens.css` (and remove the Google Fonts `<link>` in `index.html` once fully local).
+*Raw Photoshop working files (`*.psd`) and original high-weight source JPGs (`Car service.jpg`, `ki-hybrid-engine.jpg`) are kept locally and ignored by Git in `.gitignore` so the repository stays fast and clean.*

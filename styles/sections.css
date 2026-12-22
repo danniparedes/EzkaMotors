@@ -120,6 +120,11 @@
   margin-bottom: -1.125rem;
 }
 
+/* Match BlissPro-Light weight used on the secondary hero WhatsApp CTA */
+.hero__actions .btn--muted {
+  font-weight: 300;
+}
+
 /* Angled hero showcase stage */
 .hero__stage {
   position: relative;
@@ -243,7 +248,7 @@
 }
 
 .pillar-card__title {
-  font-family: var(--font-sans);
+  font-family: var(--font-heading);
   font-size: var(--text-h3);
   font-weight: 300;
   line-height: 1.2;
@@ -338,6 +343,7 @@
 }
 
 .route-callout__title {
+  font-family: var(--font-heading);
   font-size: var(--text-card-title);
   font-weight: 700;
   line-height: 1.15;
@@ -345,6 +351,7 @@
 
 .route-callout__subtitle {
   margin-top: 0.2rem;
+  font-family: var(--font-heading);
   font-size: var(--text-card-sub);
   font-weight: 300;
   line-height: 1.25;
@@ -402,6 +409,7 @@
 }
 
 .model-card__name {
+  font-family: var(--font-heading);
   font-size: var(--text-card-title);
   font-weight: 700;
   line-height: 1.2;
@@ -500,8 +508,9 @@
 }
 
 .agenda-step__label {
+  font-family: var(--font-heading);
   font-size: clamp(1rem, 1.5vw, 1.25rem);
-  font-weight: 300;
+  font-weight: 200;
   line-height: 1.3;
   color: var(--color-ink-inverse-soft);
 }
@@ -538,6 +547,7 @@
 }
 
 .editorial-split__title {
+  font-family: var(--font-heading);
   font-size: var(--text-h3);
   font-weight: 300;
   line-height: 1.2;
@@ -629,6 +639,7 @@
 }
 
 .faq-card__question {
+  font-family: var(--font-heading);
   font-size: clamp(1.3125rem, 1.9vw, 1.6875rem);
   font-weight: 700;
   line-height: 1.18;
@@ -639,6 +650,7 @@
   margin-top: var(--space-2);
   /* Keep minimum spacing above the CTA when margin-top: auto collapses on taller cards */
   margin-bottom: var(--space-4);
+  font-family: var(--font-heading);
   font-size: clamp(1.125rem, 1.6vw, 1.4375rem);
   font-weight: 300;
   line-height: 1.3;
@@ -689,29 +701,29 @@
   font-weight: 700;
 }
 
-.showroom-info__cta {
+.showroom-info__actions {
   margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
 }
 
-.showroom-map-btn {
-  display: block;
+/* Match the embedded Google Maps 4:3 frame while keeping interactive controls usable on mobile */
+.showroom-map {
   width: 100%;
-  padding: 0;
-  text-align: left;
+  aspect-ratio: 4 / 3;
+  min-height: 300px;
+  background-color: #f4f4f4;
   box-shadow: var(--shadow-map);
   overflow: hidden;
-  transition: transform var(--duration-base) var(--ease-out);
 }
 
-.showroom-map-btn:hover {
-  transform: translateY(-2px);
-}
-
-.showroom-map__image {
+.showroom-map__iframe {
+  display: block;
   width: 100%;
-  aspect-ratio: 1210 / 796;
-  object-fit: contain;
-  background-color: #f4f4f4;
+  height: 100%;
+  border: 0;
 }
 
 /* Site Footer */

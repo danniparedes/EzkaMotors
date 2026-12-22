@@ -28,6 +28,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Clip horizontal entrance offsets inside <main> without breaking sticky header */
+main {
+  overflow-x: clip;
+}
+
 /* Lock page scroll while a modal or mobile drawer is open */
 body.is-modal-open {
   overflow: hidden;

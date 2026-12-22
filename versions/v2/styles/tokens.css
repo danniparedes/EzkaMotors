@@ -1,0 +1,292 @@
+/**
+ * @file styles/tokens.css
+ * @description Centralized design tokens for the Ezka Motors landing page.
+ * Defines the color palette, brand gradients, typography scale, spacing rhythm,
+ * layout bounds, diagonal slant geometry, and motion durations extracted from
+ * the Ezka Motors reference specification.
+ */
+
+:root {
+  /* -------------------------------------------------------------------------
+   * Brand & Surface Palette
+   * ---------------------------------------------------------------------- */
+  --color-bg-light: #f1f1f1;
+  --color-bg-white: #ffffff;
+  --color-surface-stage: #d9d9d9;
+  --color-surface-card: #ffffff;
+  --color-surface-muted: #cccccc;
+  --color-surface-muted-hover: #bdbdbd;
+
+  --color-ink-primary: #1a1a1a;
+  --color-ink-heading: #000000;
+  --color-ink-section: #333333;
+  --color-ink-body: #2b2b2b;
+  --color-ink-subtle: #595959;
+  --color-ink-inverse: #ffffff;
+  --color-ink-inverse-soft: #f1f1f1;
+
+  --color-btn-dark: #343434;
+  --color-btn-dark-hover: #1f1f1f;
+  --color-btn-hero-dark: #1f1f1f;
+  --color-btn-hero-dark-hover: #000000;
+
+  --color-brand-cyan: #0094b6;
+  --color-brand-aqua: #4ec4d4;
+  --color-brand-blue: #09529d;
+  --color-brand-navy: #014c76;
+  --color-brand-violet: #7848c8;
+  --color-focus-ring: #0094b6;
+
+  --color-border-subtle: rgba(26, 26, 26, 0.12);
+  --color-border-inverse: rgba(255, 255, 255, 0.35);
+
+  /* -------------------------------------------------------------------------
+   * Signature Ezka Brand Gradients
+   * Reproduces the diagonal cyan-blue-violet gradients across hero, cards,
+   * appointment steps, and the continuous lower Quito/FAQ band.
+   * ---------------------------------------------------------------------- */
+  --gradient-hero-ribbon: linear-gradient(
+    96deg,
+    #6a46c8 0%,
+    #3d50b6 24%,
+    #0e6fa3 60%,
+    #1c9ec2 84%,
+    #5cc7d6 100%
+  );
+
+  /* Complementary hero ribbon for Scene 2 (BAW 212): places bright aqua/cyan
+     behind the dark vehicle cutout and deep blue-violet behind the light mark */
+  --gradient-hero-ribbon-baw: linear-gradient(
+    96deg,
+    #5cc7d6 0%,
+    #1c9ec2 28%,
+    #0e6fa3 60%,
+    #3d50b6 84%,
+    #6a46c8 100%
+  );
+
+  /* Tileable 90deg spectra used by seamless GPU-composited gradient-flow
+     overlays in styles/animations.css (0% and 100% match so repeat-x tiles
+     loop infinitely with zero seam or pause) */
+  --gradient-hero-ribbon-flow: linear-gradient(
+    90deg,
+    #6a46c8 0%,
+    #3d50b6 16%,
+    #0e6fa3 34%,
+    #1cb0cf 50%,
+    #63d5e2 64%,
+    #1cb0cf 78%,
+    #3d50b6 90%,
+    #6a46c8 100%
+  );
+
+  --gradient-hero-ribbon-baw-flow: linear-gradient(
+    90deg,
+    #63d5e2 0%,
+    #1cb0cf 16%,
+    #0e6fa3 34%,
+    #3d50b6 50%,
+    #7249cf 64%,
+    #3d50b6 78%,
+    #1cb0cf 90%,
+    #63d5e2 100%
+  );
+
+  --gradient-cta-featured: linear-gradient(
+    95deg,
+    #7d46c8 0%,
+    #1b62a5 52%,
+    #0093b5 100%
+  );
+
+  --gradient-cta-featured-flow: linear-gradient(
+    90deg,
+    #7d46c8 0%,
+    #1b62a5 26%,
+    #00a6c4 52%,
+    #1b62a5 76%,
+    #7d46c8 100%
+  );
+
+  --gradient-route-card: linear-gradient(
+    102deg,
+    #6445c4 0%,
+    #1a4991 26%,
+    #0b8ab5 72%,
+    #53c6d6 100%
+  );
+
+  /* High-contrast violet-cobalt-cyan wave that reads clearly while keeping
+     white route headlines and subtitles legible across the entire cycle */
+  --gradient-route-card-flow: linear-gradient(
+    90deg,
+    #6445c4 0%,
+    #1a4991 20%,
+    #0b7ea8 40%,
+    #1ca7c6 55%,
+    #0b7ea8 70%,
+    #3a46ad 86%,
+    #6445c4 100%
+  );
+
+  --gradient-agenda-base: linear-gradient(
+    115deg,
+    #007ea8 0%,
+    #094589 48%,
+    #0a4e93 100%
+  );
+
+  --gradient-agenda-flow: linear-gradient(
+    90deg,
+    rgba(132, 80, 224, 0.72) 0%,
+    rgba(15, 78, 152, 0.22) 24%,
+    rgba(56, 196, 218, 0.78) 52%,
+    rgba(15, 78, 152, 0.22) 76%,
+    rgba(132, 80, 224, 0.72) 100%
+  );
+
+  --gradient-agenda-aurora: radial-gradient(
+      ellipse 46% 62% at 72% 55%,
+      rgba(138, 86, 228, 0.78) 0%,
+      rgba(138, 86, 228, 0) 68%
+    ),
+    radial-gradient(
+      ellipse 44% 58% at 30% 62%,
+      rgba(74, 204, 222, 0.74) 0%,
+      rgba(74, 204, 222, 0) 68%
+    );
+
+  --gradient-agenda-band: radial-gradient(
+      ellipse 70% 85% at 88% 95%,
+      rgba(130, 82, 218, 0.92) 0%,
+      rgba(130, 82, 218, 0) 64%
+    ),
+    radial-gradient(
+      ellipse 65% 80% at 15% 95%,
+      rgba(74, 198, 216, 0.85) 0%,
+      rgba(74, 198, 216, 0) 65%
+    ),
+    var(--gradient-agenda-base);
+
+  --gradient-lower-base: linear-gradient(
+    172deg,
+    #014c76 0%,
+    #046495 26%,
+    #087db3 56%,
+    #0089b4 78%,
+    #0062b8 100%
+  );
+
+  --gradient-lower-flow: linear-gradient(
+    90deg,
+    rgba(126, 76, 210, 0.56) 0%,
+    rgba(8, 125, 179, 0.14) 26%,
+    rgba(78, 206, 222, 0.62) 54%,
+    rgba(8, 125, 179, 0.14) 78%,
+    rgba(126, 76, 210, 0.56) 100%
+  );
+
+  --gradient-lower-aurora: radial-gradient(
+      ellipse 46% 30% at 28% 46%,
+      rgba(132, 80, 218, 0.74) 0%,
+      rgba(132, 80, 218, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 48% 28% at 74% 20%,
+      rgba(89, 206, 220, 0.78) 0%,
+      rgba(89, 206, 220, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 50% 30% at 32% 72%,
+      rgba(78, 204, 220, 0.78) 0%,
+      rgba(78, 204, 220, 0) 70%
+    );
+
+  --gradient-lower-band: radial-gradient(
+      ellipse 56% 36% at 12% 48%,
+      rgba(126, 76, 210, 0.9) 0%,
+      rgba(126, 76, 210, 0) 70%
+    ),
+    radial-gradient(
+      ellipse 58% 34% at 94% 12%,
+      rgba(89, 202, 216, 0.92) 0%,
+      rgba(89, 202, 216, 0) 72%
+    ),
+    radial-gradient(
+      ellipse 62% 36% at 18% 76%,
+      rgba(74, 200, 216, 0.92) 0%,
+      rgba(74, 200, 216, 0) 70%
+    ),
+    var(--gradient-lower-base);
+
+  /* -------------------------------------------------------------------------
+   * Typography Scale
+   * Bliss Pro, Manrope, and Source Sans Variable are served locally from
+   * `assets/fonts/` via `styles/fonts.css`. Archivo Black loads via Google
+   * Fonts until a local file is supplied.
+   * ---------------------------------------------------------------------- */
+  --font-display: 'Archivo Black', 'Arial Black', Impact, sans-serif;
+  --font-heading: 'Bliss Pro', 'Source Sans Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-nav: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Source Sans Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --text-hero: clamp(2.125rem, 3.8vw, 3.0625rem);
+  --text-hero-sub: clamp(1.25rem, 2.2vw, 1.75rem);
+  --text-h2: clamp(1.875rem, 3.1vw, 2.5rem);
+  --text-h3: clamp(1.5rem, 2.4vw, 2.0625rem);
+  --text-card-title: clamp(1.375rem, 2vw, 1.75rem);
+  --text-card-sub: clamp(1.125rem, 1.8vw, 1.5rem);
+  --text-spec: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  --text-body: 1rem;
+  --text-nav: 0.9375rem;
+  --text-btn: 0.9375rem;
+  --text-small: 0.875rem;
+
+  /* -------------------------------------------------------------------------
+   * Spacing & Layout Rhythm (4px / 8px base grid)
+   * ---------------------------------------------------------------------- */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+  --space-9: 5.5rem;   /* 88px */
+
+  --container-max: 1120px;
+  --container-wide: 1280px;
+  --gutter-x: clamp(1.25rem, 4vw, 3rem);
+  --header-height: 76px;
+
+  /* -------------------------------------------------------------------------
+   * Geometry, Elevation & Motion
+   * ---------------------------------------------------------------------- */
+  --slant-btn-offset: 14px;
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 9999px;
+
+  --shadow-map: 0 18px 42px rgba(0, 26, 48, 0.34);
+  --shadow-modal: 0 24px 64px rgba(0, 16, 36, 0.32);
+  --shadow-header: 0 2px 12px rgba(0, 0, 0, 0.06);
+
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 360ms;
+  /* Extended entrance pacing tuned for deliberate scroll & hero reveals */
+  --duration-reveal-content: 750ms;
+  --duration-reveal-title: 850ms;
+  --duration-reveal-media: 950ms;
+  --reveal-stagger: 110ms;
+  --reveal-distance-x: 40px;
+  --reveal-distance-y: 20px;
+  --reveal-zoom-scale: 0.9;
+  /* Ambient gradient-shift pacing for brand gradient boxes and bands */
+  --duration-gradient-shift: 6s;
+  --duration-gradient-ambient: 8s;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}

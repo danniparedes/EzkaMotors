@@ -1,11 +1,17 @@
 # Git ignore rules for the Ezka Motors web project.
-# Excludes workspace metadata, uploaded reference files, and local OS artifacts.
+# Excludes workspace metadata, uploaded reference files, raw source PSDs/photos,
+# and local OS artifacts so the GitHub repository stays lightweight.
 
 # Open Design workspace metadata
 .od-frames/
 .od-skills/
 .open-design/
 *.artifact.json
+
+# Designer source working files (kept locally; web-optimized exports are tracked)
+*.psd
+assets/images/editorial/Car service.jpg
+assets/images/editorial/ki-hybrid-engine.jpg
 
 # Large reference uploads and chat screenshots (kept locally, excluded from repo)
 Web-Ezka-Motors.pdf

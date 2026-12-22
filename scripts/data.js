@@ -142,8 +142,8 @@
         shortAnswer: 'Litio ternario de 54,75 kWh.',
         image: 'assets/images/faq/faq-ev6-battery.jpg',
         alt: 'Técnico revisando el compartimiento eléctrico del Skyworth EV6 II',
-        width: 1000,
-        height: 667,
+        width: 1600,
+        height: 1067,
         detail:
           'El EV6 II equipa una batería de litio ternario de 54,75 kWh con gestión térmica optimizada para ofrecer alta densidad energética, durabilidad y carga eficiente.',
       },
@@ -166,8 +166,8 @@
         shortAnswer: 'Sí, como parte de pago.',
         image: 'assets/images/editorial/editorial-financing.jpg',
         alt: 'Asesor comercial conversando con clientes en el concesionario',
-        width: 1200,
-        height: 675,
+        width: 1800,
+        height: 1013,
         detail:
           'Evaluamos tu vehículo usado en nuestro showroom de Quito para aplicarlo como entrada en la compra de tu nuevo Skyworth EV6 II o BAW 212.',
       },
@@ -201,8 +201,8 @@
         shortAnswer: 'Menor desgaste que un auto a combustión.',
         image: 'assets/images/faq/faq-ev6-battery.jpg',
         alt: 'Inspección técnica en taller autorizado Ezka Motors',
-        width: 1000,
-        height: 667,
+        width: 1600,
+        height: 1067,
         detail:
           'Al contar con menos piezas móviles y frenado regenerativo, el EV6 II reduce notablemente las visitas al taller y los costos operativos frente a un vehículo convencional.',
       },
@@ -263,6 +263,8 @@
     email: 'ventas@ezkamotors.com',
     hoursWeek: 'De lunes a viernes, de 09h00 a 18h00',
     hoursSaturday: 'Sábados, de 10h00 a 13h00',
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=-0.18673463670402088,-78.47966124421569&travelmode=driving',
   };
 
   EzkaApp.data = {

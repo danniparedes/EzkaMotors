@@ -17,20 +17,21 @@
       content="Ezka Motors en Quito, Ecuador. Conoce el Skyworth EV6 II 100% eléctrico y el BAW 212 4x4 con respaldo Asia Motors. Agenda tu test drive hoy."
     />
 
-    <!-- Typography matching the design specification (Archivo Black, Manrope, Source Sans 3) -->
+    <!-- Display font via Google Fonts (Bliss Pro, Manrope & Source Sans Variable load locally via styles/fonts.css) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Manrope:wght@200;300;400;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Modular stylesheets: fonts -> tokens -> base -> components -> sections -->
+    <!-- Modular stylesheets: fonts -> tokens -> base -> components -> sections -> animations -->
     <link rel="stylesheet" href="styles/fonts.css" />
     <link rel="stylesheet" href="styles/tokens.css" />
     <link rel="stylesheet" href="styles/base.css" />
     <link rel="stylesheet" href="styles/components.css" />
     <link rel="stylesheet" href="styles/sections.css" />
+    <link rel="stylesheet" href="styles/animations.css" />
   </head>
 
   <body>
@@ -247,8 +248,8 @@
                   class="hero__vehicle"
                   src="assets/images/hero/hero-ev6-ii.png"
                   alt="SUV eléctrico Skyworth EV6 II color gris metálico"
-                  width="1400"
-                  height="666"
+                  width="1800"
+                  height="856"
                   fetchpriority="high"
                 />
               </div>
@@ -390,7 +391,7 @@
         <div class="container" id="asesoria">
           <div class="pillars__grid">
             <article class="pillar-card">
-              <div class="pillar-card__icon-wrap">
+              <div class="pillar-card__icon-wrap" data-reveal="from-left">
                 <img
                   class="pillar-card__icon"
                   src="assets/icons/icon-asia-motors.svg"
@@ -400,8 +401,10 @@
                   aria-hidden="true"
                 />
               </div>
-              <h2 class="pillar-card__title">Respaldo Asia Motors</h2>
-              <p class="pillar-card__body">
+              <h2 class="pillar-card__title" data-reveal="zoom-in" data-reveal-delay="1">
+                Respaldo Asia Motors
+              </h2>
+              <p class="pillar-card__body" data-reveal="fade-up" data-reveal-delay="2">
                 Contamos con el respaldo de Asia Motors en Ecuador, ofreciendo
                 acompañamiento cercano, transparencia y confianza en cada etapa de tu
                 compra.
@@ -419,7 +422,11 @@
             </article>
 
             <article class="pillar-card">
-              <div class="pillar-card__icon-wrap">
+              <div
+                class="pillar-card__icon-wrap"
+                data-reveal="fade-up"
+                data-reveal-delay="1"
+              >
                 <img
                   class="pillar-card__icon"
                   src="assets/icons/icon-garantia.svg"
@@ -429,8 +436,10 @@
                   aria-hidden="true"
                 />
               </div>
-              <h2 class="pillar-card__title">Garantía</h2>
-              <p class="pillar-card__body">
+              <h2 class="pillar-card__title" data-reveal="zoom-in" data-reveal-delay="2">
+                Garantía
+              </h2>
+              <p class="pillar-card__body" data-reveal="fade-up" data-reveal-delay="3">
                 Protege tu inversión con cobertura oficial de fábrica para el tren
                 motriz, batería y componentes clave, con atención directa en nuestros
                 centros.
@@ -448,7 +457,11 @@
             </article>
 
             <article class="pillar-card">
-              <div class="pillar-card__icon-wrap">
+              <div
+                class="pillar-card__icon-wrap"
+                data-reveal="from-right"
+                data-reveal-delay="2"
+              >
                 <img
                   class="pillar-card__icon"
                   src="assets/icons/icon-repuestos.svg"
@@ -458,8 +471,10 @@
                   aria-hidden="true"
                 />
               </div>
-              <h2 class="pillar-card__title">Repuestos</h2>
-              <p class="pillar-card__body">
+              <h2 class="pillar-card__title" data-reveal="zoom-in" data-reveal-delay="3">
+                Repuestos
+              </h2>
+              <p class="pillar-card__body" data-reveal="fade-up" data-reveal-delay="4">
                 Stock local de repuestos originales y talleres especializados con
                 técnicos certificados para mantener tu vehículo siempre en óptimas
                 condiciones.
@@ -484,7 +499,11 @@
       ==================================================================== -->
       <section class="route-section" aria-labelledby="ruta-heading">
         <div class="container route-section__header">
-          <h2 class="section-heading section-heading--dark" id="ruta-heading">
+          <h2
+            class="section-heading section-heading--dark"
+            id="ruta-heading"
+            data-reveal="zoom-in"
+          >
             ¿Cómo es tu ruta?
           </h2>
         </div>
@@ -496,7 +515,7 @@
           aria-label="Destacados por tipo de ruta"
           data-route-carousel
         >
-          <div class="route-carousel__viewport">
+          <div class="route-carousel__viewport" data-reveal="from-right">
             <figure class="route-slide is-active" data-route-slide="0">
               <img
                 class="route-slide__image"
@@ -521,8 +540,20 @@
           </div>
 
           <div class="container route-callout-wrap">
-            <div class="route-callout" aria-live="polite">
-              <h3 class="route-callout__title" data-route-title>Fuera del asfalto</h3>
+            <div
+              class="route-callout"
+              aria-live="polite"
+              data-reveal="from-left"
+              data-reveal-delay="1"
+            >
+              <h3
+                class="route-callout__title"
+                data-route-title
+                data-reveal="zoom-in"
+                data-reveal-delay="2"
+              >
+                Fuera del asfalto
+              </h3>
               <p class="route-callout__subtitle" data-route-subtitle>BAW 212 / 4x4</p>
               <button
                 type="button"
@@ -569,7 +600,7 @@
           <div class="models-grid">
             <!-- EV6 II -->
             <article class="model-card">
-              <div class="model-card__stage">
+              <div class="model-card__stage" data-reveal="from-left">
                 <img
                   class="model-card__image"
                   src="assets/images/models/model-ev6-ii.png"
@@ -581,13 +612,15 @@
               </div>
 
               <div class="model-card__content">
-                <h2 class="model-card__name">EV6 II</h2>
-                <ul class="model-card__specs">
+                <h2 class="model-card__name" data-reveal="zoom-in" data-reveal-delay="1">
+                  EV6 II
+                </h2>
+                <ul class="model-card__specs" data-reveal="fade-up" data-reveal-delay="2">
                   <li class="model-card__price">Desde $26.990 + IVA</li>
                   <li>430 km / 170 kW</li>
                   <li>Maletero desde 467 L</li>
                 </ul>
-                <div class="model-card__actions">
+                <div class="model-card__actions" data-reveal="fade-up" data-reveal-delay="3">
                   <button
                     type="button"
                     class="btn btn--dark"
@@ -610,7 +643,7 @@
 
             <!-- BAW 212 -->
             <article class="model-card">
-              <div class="model-card__stage">
+              <div class="model-card__stage" data-reveal="from-right">
                 <img
                   class="model-card__image"
                   src="assets/images/models/model-baw-212.png"
@@ -622,13 +655,15 @@
               </div>
 
               <div class="model-card__content">
-                <h2 class="model-card__name">BAW 212</h2>
-                <ul class="model-card__specs">
+                <h2 class="model-card__name" data-reveal="zoom-in" data-reveal-delay="1">
+                  BAW 212
+                </h2>
+                <ul class="model-card__specs" data-reveal="fade-up" data-reveal-delay="2">
                   <li class="model-card__price">Desde $54.990 + IVA</li>
                   <li>252 HP / 410 N·m</li>
                   <li>Vadeo 850 mm</li>
                 </ul>
-                <div class="model-card__actions">
+                <div class="model-card__actions" data-reveal="fade-up" data-reveal-delay="3">
                   <button
                     type="button"
                     class="btn btn--dark"
@@ -657,21 +692,23 @@
       ==================================================================== -->
       <section class="agenda-section" id="agenda-cita" aria-labelledby="agenda-heading">
         <div class="container agenda-section__header">
-          <h2 class="section-heading" id="agenda-heading">Agenda tu cita</h2>
+          <h2 class="section-heading" id="agenda-heading" data-reveal="zoom-in">
+            Agenda tu cita
+          </h2>
         </div>
 
         <div class="agenda-band-outer">
-          <div class="agenda-band">
+          <div class="agenda-band" data-reveal="from-right">
             <ol class="agenda-steps">
-              <li class="agenda-step">
+              <li class="agenda-step" data-reveal="fade-up" data-reveal-delay="1">
                 <span class="agenda-step__number" aria-hidden="true">1</span>
                 <p class="agenda-step__label">Elige modelo y día.</p>
               </li>
-              <li class="agenda-step">
+              <li class="agenda-step" data-reveal="fade-up" data-reveal-delay="2">
                 <span class="agenda-step__number" aria-hidden="true">2</span>
                 <p class="agenda-step__label">Te confirmamos.</p>
               </li>
-              <li class="agenda-step">
+              <li class="agenda-step" data-reveal="fade-up" data-reveal-delay="3">
                 <span class="agenda-step__number" aria-hidden="true">3</span>
                 <p class="agenda-step__label">Ven con tu licencia.</p>
               </li>
@@ -682,6 +719,8 @@
               class="btn btn--dark btn--compact agenda-band__cta"
               data-open-modal="test-drive"
               data-model="Skyworth EV6 II"
+              data-reveal="fade-up"
+              data-reveal-delay="4"
             >
               Elige el día
             </button>
@@ -699,10 +738,18 @@
       >
         <div class="editorial-split">
           <div class="editorial-split__content">
-            <h2 class="editorial-split__title" id="electrico-heading">
+            <h2
+              class="editorial-split__title"
+              id="electrico-heading"
+              data-reveal="zoom-in"
+            >
               ¿Tu primer eléctrico?
             </h2>
-            <p class="editorial-split__copy">
+            <p
+              class="editorial-split__copy"
+              data-reveal="fade-up"
+              data-reveal-delay="1"
+            >
               Vive la eco-movilidad. Te explicamos la carga, la autonomía y el uso
               diario.
             </p>
@@ -710,12 +757,17 @@
               type="button"
               class="btn btn--dark btn--compact editorial-split__cta"
               data-open-modal="guide"
+              data-reveal="fade-up"
+              data-reveal-delay="2"
             >
               Ver guía
             </button>
           </div>
 
-          <div class="editorial-split__media editorial-split__media--slant-left">
+          <div
+            class="editorial-split__media editorial-split__media--slant-left"
+            data-reveal="from-right"
+          >
             <img
               class="editorial-split__image"
               src="assets/images/editorial/editorial-ev-charging.jpg"
@@ -734,28 +786,41 @@
         aria-labelledby="pagar-heading"
       >
         <div class="editorial-split editorial-split--reversed">
-          <div class="editorial-split__media editorial-split__media--slant-right">
+          <div
+            class="editorial-split__media editorial-split__media--slant-right"
+            data-reveal="from-left"
+          >
             <img
               class="editorial-split__image"
               src="assets/images/editorial/editorial-financing.jpg"
               alt="Asesor comercial de Ezka Motors estrechando la mano a clientes en showroom"
-              width="1200"
-              height="675"
+              width="1800"
+              height="1013"
               loading="lazy"
             />
           </div>
 
           <div class="editorial-split__content">
-            <h2 class="editorial-split__title" id="pagar-heading">
+            <h2
+              class="editorial-split__title"
+              id="pagar-heading"
+              data-reveal="zoom-in"
+            >
               Elige cómo pagar
             </h2>
-            <p class="editorial-split__copy">
+            <p
+              class="editorial-split__copy"
+              data-reveal="fade-up"
+              data-reveal-delay="1"
+            >
               Contado o crédito. Tu auto usado puede ser parte de pago.
             </p>
             <button
               type="button"
               class="btn btn--dark btn--compact editorial-split__cta"
               data-open-modal="financing"
+              data-reveal="fade-up"
+              data-reveal-delay="2"
             >
               Cotiza ahora
             </button>
@@ -776,7 +841,7 @@
           <div class="container" data-faq-carousel>
             <div class="faq-grid" data-faq-grid aria-live="polite">
               <article class="faq-card">
-                <div class="faq-card__media">
+                <div class="faq-card__media" data-reveal="from-left">
                   <img
                     class="faq-card__image"
                     src="assets/images/faq/faq-ev6-range.jpg"
@@ -787,15 +852,27 @@
                   />
                 </div>
                 <div class="faq-card__body">
-                  <h2 class="faq-card__question">
+                  <h2
+                    class="faq-card__question"
+                    data-reveal="zoom-in"
+                    data-reveal-delay="1"
+                  >
                     ¿Qué autonomía tiene el EV6 II?
                   </h2>
-                  <p class="faq-card__answer">430 km.</p>
+                  <p
+                    class="faq-card__answer"
+                    data-reveal="fade-up"
+                    data-reveal-delay="1"
+                  >
+                    430 km.
+                  </p>
                   <button
                     type="button"
                     class="btn btn--dark btn--compact faq-card__cta"
                     data-open-modal="faq"
                     data-faq-id="autonomia"
+                    data-reveal="fade-up"
+                    data-reveal-delay="2"
                   >
                     Ver más
                   </button>
@@ -803,7 +880,11 @@
               </article>
 
               <article class="faq-card">
-                <div class="faq-card__media">
+                <div
+                  class="faq-card__media"
+                  data-reveal="fade-up"
+                  data-reveal-delay="1"
+                >
                   <img
                     class="faq-card__image"
                     src="assets/images/faq/faq-ev6-origin.jpg"
@@ -814,15 +895,27 @@
                   />
                 </div>
                 <div class="faq-card__body">
-                  <h2 class="faq-card__question">
+                  <h2
+                    class="faq-card__question"
+                    data-reveal="zoom-in"
+                    data-reveal-delay="2"
+                  >
                     ¿De donde vienen los vehículos?
                   </h2>
-                  <p class="faq-card__answer">China, importa Asia Motors</p>
+                  <p
+                    class="faq-card__answer"
+                    data-reveal="fade-up"
+                    data-reveal-delay="2"
+                  >
+                    China, importa Asia Motors
+                  </p>
                   <button
                     type="button"
                     class="btn btn--dark btn--compact faq-card__cta"
                     data-open-modal="faq"
                     data-faq-id="origen"
+                    data-reveal="fade-up"
+                    data-reveal-delay="3"
                   >
                     Ver más
                   </button>
@@ -830,26 +923,42 @@
               </article>
 
               <article class="faq-card">
-                <div class="faq-card__media">
+                <div
+                  class="faq-card__media"
+                  data-reveal="from-right"
+                  data-reveal-delay="2"
+                >
                   <img
                     class="faq-card__image"
                     src="assets/images/faq/faq-ev6-battery.jpg"
                     alt="Técnico revisando el compartimiento eléctrico del Skyworth EV6 II"
-                    width="1000"
-                    height="667"
+                    width="1600"
+                    height="1067"
                     loading="lazy"
                   />
                 </div>
                 <div class="faq-card__body">
-                  <h2 class="faq-card__question">
+                  <h2
+                    class="faq-card__question"
+                    data-reveal="zoom-in"
+                    data-reveal-delay="3"
+                  >
                     ¿Qué tipo de batería usa?
                   </h2>
-                  <p class="faq-card__answer">Litio ternario de 54,75 kWh.</p>
+                  <p
+                    class="faq-card__answer"
+                    data-reveal="fade-up"
+                    data-reveal-delay="3"
+                  >
+                    Litio ternario de 54,75 kWh.
+                  </p>
                   <button
                     type="button"
                     class="btn btn--dark btn--compact faq-card__cta"
                     data-open-modal="faq"
                     data-faq-id="bateria"
+                    data-reveal="fade-up"
+                    data-reveal-delay="4"
                   >
                     Ver más
                   </button>
@@ -898,11 +1007,19 @@
         >
           <div class="container showroom-grid">
             <div class="showroom-info">
-              <h2 class="showroom-info__heading" id="quito-heading">
+              <h2
+                class="showroom-info__heading"
+                id="quito-heading"
+                data-reveal="zoom-in"
+              >
                 Visítanos en Quito.
               </h2>
 
-              <div class="showroom-info__details">
+              <div
+                class="showroom-info__details"
+                data-reveal="fade-up"
+                data-reveal-delay="1"
+              >
                 <div>
                   <p>
                     Av. Eloy Alfaro y 6 de Diciembre, Edificio Monasterio, planta
@@ -926,31 +1043,53 @@
                 </div>
               </div>
 
-              <button
-                type="button"
-                class="btn btn--dark btn--compact showroom-info__cta"
-                data-open-modal="test-drive"
-                data-model="Skyworth EV6 II"
+              <div
+                class="showroom-info__actions"
+                data-reveal="fade-up"
+                data-reveal-delay="2"
               >
-                Agenda una cita
-              </button>
+                <button
+                  type="button"
+                  class="btn btn--dark btn--compact"
+                  data-open-modal="test-drive"
+                  data-model="Skyworth EV6 II"
+                >
+                  Agenda una cita
+                </button>
+                <a
+                  class="btn btn--light btn--compact"
+                  href="https://www.google.com/maps/dir/?api=1&destination=-0.18673463670402088,-78.47966124421569&travelmode=driving"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Cómo llegar en Google Maps al Showroom Ezka Motors Quito"
+                >
+                  <svg class="od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 2.5a6.5 6.5 0 0 1 6.5 6.5c0 4.5-6.5 12.5-6.5 12.5S5.5 13.5 5.5 9A6.5 6.5 0 0 1 12 2.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.9"
+                      stroke-linejoin="round"
+                    />
+                    <circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.9" />
+                  </svg>
+                  Cómo llegar
+                </a>
+              </div>
             </div>
 
-            <button
-              type="button"
-              class="showroom-map-btn"
-              aria-label="Ver detalles de ubicación del showroom en Quito"
-              data-open-modal="showroom"
-            >
-              <img
-                class="showroom-map__image"
-                src="assets/images/showroom/quito-showroom-map.jpg"
-                alt="Mapa de ubicación de Ezka Motors en Av. Eloy Alfaro y Av. 6 de Diciembre, Quito"
-                width="1210"
-                height="796"
+            <!-- Interactive Google Maps preview with built-in driving directions -->
+            <div class="showroom-map" data-reveal="from-right">
+              <iframe
+                class="showroom-map__iframe"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d296.5434459398323!2d-78.47966124421569!3d-0.18673463670402088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91d59a7eb954779b%3A0xc49d63edfa20289c!2sMonasterio%20Plaza%2C%20Gral.%20Jose%20Eloy%20Alfaro%20Delgado%2C%20N33-231%2C%20170505%20Quito!5e0!3m2!1sen!2sec!4v1797961578542!5m2!1sen!2sec"
+                width="600"
+                height="450"
+                title="Mapa interactivo de Google Maps — Showroom Ezka Motors Quito en Edificio Monasterio Plaza"
+                allowfullscreen=""
                 loading="lazy"
-              />
-            </button>
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
           </div>
         </section>
 
@@ -1101,6 +1240,7 @@
 
     <!-- Modular vanilla JS (deferred in strict dependency order for file:// & HTTP) -->
     <script defer src="scripts/data.js"></script>
+    <script defer src="scripts/animations.js"></script>
     <script defer src="scripts/carousels.js"></script>
     <script defer src="scripts/modals.js"></script>
     <script defer src="scripts/main.js"></script>
