@@ -14,8 +14,7 @@ assets/
     ├── route/                 # "¿Cómo es tu ruta?" carousel photography
     ├── models/                # EV6 II & BAW 212 comparison cutouts / shots
     ├── editorial/             # Split-section photos (EV guide & financing)
-    ├── faq/                   # FAQ carousel card photography
-    └── showroom/              # Quito showroom map & location photos
+    └── faq/                   # FAQ carousel card photography
 ```
 
 ## Active Local Fonts (`assets/fonts/`)
@@ -49,6 +48,5 @@ Registered in `styles/fonts.css` and mapped in `styles/tokens.css`:
 | `assets/images/faq/` | `faq-ev6-range.jpg` | FAQ card 1 (Autonomía) |
 | `assets/images/faq/` | `faq-ev6-origin.jpg` | FAQ card 2 (Origen) & Route slide 2 |
 | `assets/images/faq/` | `faq-ev6-battery.jpg` (`1600×1067`) | FAQ card 3 (Batería, optimized from `ki-hybrid-engine.jpg`) |
-| `assets/images/showroom/` | `quito-showroom-map.jpg` | Static backup map (active section uses live Google Maps embed) |
 
-*Raw Photoshop working files (`*.psd`) and original high-weight source JPGs (`Car service.jpg`, `ki-hybrid-engine.jpg`) are kept locally and ignored by Git in `.gitignore` so the repository stays fast and clean.*
+*The Quito showroom section renders a live Google Maps embed, so no static map image is required. Raw Photoshop working files (`*.psd`) and original high-weight source JPGs (`Car service.jpg`, `ki-hybrid-engine.jpg`) are kept locally and ignored by Git in `.gitignore` so the repository stays fast and clean.*

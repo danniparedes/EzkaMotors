@@ -1,0 +1,22 @@
+# Normalize line endings to LF across all text source files for cross-platform consistency.
+* text=auto eol=lf
+
+# Explicit text source formats
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.svg text eol=lf
+
+# Binary assets (never perform line-ending conversion)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.psd binary
+*.pdf binary

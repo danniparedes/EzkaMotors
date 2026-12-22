@@ -13,13 +13,16 @@
   --color-bg-light: #f1f1f1;
   --color-bg-white: #ffffff;
   --color-surface-stage: #d9d9d9;
-  --color-surface-card: #ffffff;
   --color-surface-muted: #cccccc;
   --color-surface-muted-hover: #bdbdbd;
+  --color-surface-map: #f4f4f4;
+  --color-surface-viewport-dark: #1c242b;
+  --color-surface-confirmation: #ebf7fa;
 
   --color-ink-primary: #1a1a1a;
   --color-ink-heading: #000000;
   --color-ink-section: #333333;
+  --color-ink-showroom-heading: #1f2429;
   --color-ink-body: #2b2b2b;
   --color-ink-subtle: #595959;
   --color-ink-inverse: #ffffff;
@@ -31,14 +34,11 @@
   --color-btn-hero-dark-hover: #000000;
 
   --color-brand-cyan: #0094b6;
-  --color-brand-aqua: #4ec4d4;
-  --color-brand-blue: #09529d;
   --color-brand-navy: #014c76;
-  --color-brand-violet: #7848c8;
   --color-focus-ring: #0094b6;
 
   --color-border-subtle: rgba(26, 26, 26, 0.12);
-  --color-border-inverse: rgba(255, 255, 255, 0.35);
+  --color-border-input: #c2c2c2;
 
   /* -------------------------------------------------------------------------
    * Signature Ezka Brand Gradients
@@ -264,9 +264,6 @@
    * Geometry, Elevation & Motion
    * ---------------------------------------------------------------------- */
   --slant-btn-offset: 14px;
-  --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
   --radius-pill: 9999px;
 
   --shadow-map: 0 18px 42px rgba(0, 26, 48, 0.34);
@@ -288,5 +285,4 @@
   --duration-gradient-shift: 6s;
   --duration-gradient-ambient: 8s;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
 }

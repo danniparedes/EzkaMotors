@@ -3,7 +3,7 @@
  * @description Accessible modal dialog controller for Ezka Motors prototype
  * interactions: test-drive booking, WhatsApp quote composer, financing
  * simulator, vehicle specs, pillar details, EV guide, FAQ details, and
- * Quito showroom directions.
+ * social channel previews.
  * Exports `window.EzkaApp.modals`.
  */
 
@@ -299,7 +299,7 @@
             </div>
           </form>
           <p class="modal-dialog__notice">
-            Cálculo referencial de demostración antes de IVA, seguro y condiciones finales de la entidad financiera.
+            Cálculo referencial de demostración; no incluye seguro ni condiciones finales de la entidad financiera.
           </p>
         `
       );
@@ -475,53 +475,6 @@
     }
 
     /**
-     * Renders the Quito showroom location detail modal.
-     *
-     * @returns {void}
-     */
-    function renderShowroomModal() {
-      const s = EzkaApp.data.SHOWROOM;
-      setContent(
-        'Showroom Quito',
-        'Visítanos en Quito',
-        `
-          <p>${escapeHtml(s.address)}</p>
-          <div class="modal-spec-list">
-            <div class="modal-spec-item">
-              <span class="modal-spec-item__label">Teléfono</span>
-              <span class="modal-spec-item__value">${escapeHtml(s.phone)}</span>
-            </div>
-            <div class="modal-spec-item">
-              <span class="modal-spec-item__label">Correo</span>
-              <span class="modal-spec-item__value">${escapeHtml(s.email)}</span>
-            </div>
-            <div class="modal-spec-item">
-              <span class="modal-spec-item__label">Lunes a viernes</span>
-              <span class="modal-spec-item__value">09h00 a 18h00</span>
-            </div>
-            <div class="modal-spec-item">
-              <span class="modal-spec-item__label">Sábados</span>
-              <span class="modal-spec-item__value">10h00 a 13h00</span>
-            </div>
-          </div>
-          <div class="modal-actions">
-            <button type="button" class="btn btn--dark" data-switch-modal="test-drive">
-              Agenda una cita
-            </button>
-            <a
-              class="btn btn--muted"
-              href="${escapeHtml(s.directionsUrl)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Cómo llegar
-            </a>
-          </div>
-        `
-      );
-    }
-
-    /**
      * Renders a prototype notice for external social media links.
      *
      * @param {string} network - Social network name.
@@ -553,7 +506,11 @@
      */
     function open(type, trigger) {
       if (trigger && !backdrop.contains(trigger)) {
-        lastTrigger = trigger;
+        // If triggered from inside the mobile drawer (which closes on click),
+        // return focus to the visible menu button once this modal closes.
+        lastTrigger = trigger.closest('[data-drawer]')
+          ? document.querySelector('[data-drawer-open]')
+          : trigger;
       }
 
       const modelName = trigger ? trigger.getAttribute('data-model') || trigger.getAttribute('data-switch-model') : '';
@@ -583,9 +540,6 @@
           break;
         case 'faq':
           renderFaqModal(faqId);
-          break;
-        case 'showroom':
-          renderShowroomModal();
           break;
         case 'social':
           renderSocialModal(network);
