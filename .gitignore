@@ -16,8 +16,8 @@ assets/images/editorial/ki-hybrid-engine.jpg
 # Large reference uploads and chat screenshots (kept locally, excluded from repo)
 Web-Ezka-Motors.pdf
 Web-Ezka-Motors.jpg
-image.png
-image-1.png
+/image.png
+/image-*.png
 
 # OS & editor artifacts
 .DS_Store

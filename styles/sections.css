@@ -888,6 +888,17 @@
     width: 100%;
   }
 
+  /* Reduce the gray vehicle backdrop by ~40% on mobile so headroom stays proportional to the smaller cutout */
+  .model-card__stage {
+    min-height: 140px;
+    padding: var(--space-3) var(--space-4) 0;
+    margin-bottom: var(--space-5);
+  }
+
+  .model-card__image {
+    transform: translateY(14px);
+  }
+
   .model-card__content {
     padding-inline: 0;
   }
