@@ -127,8 +127,8 @@
             <div class="form-field">
               <label for="td-model">Modelo de interés</label>
               <select id="td-model" name="model" required>
-                <option value="Skyworth EV6 II" ${selected.includes('EV6') ? 'selected' : ''}>Skyworth EV6 II — Desde $26.990 + IVA</option>
-                <option value="BAW 212" ${selected.includes('BAW') ? 'selected' : ''}>BAW 212 4x4 — Desde $54.990 + IVA</option>
+                <option value="Skyworth EV6 II" ${selected.includes('EV6') ? 'selected' : ''}>Skyworth EV6 II — Desde $26.990</option>
+                <option value="BAW 212" ${selected.includes('BAW') ? 'selected' : ''}>BAW 212 4x4 — Desde $54.990</option>
               </select>
             </div>
             <div class="demo-form__row">
@@ -324,7 +324,7 @@
         summary.innerHTML = `
           <p class="demo-confirmation__title">Cuota referencial estimada: ${formatUsd(monthlyPayment)} / mes</p>
           <p class="demo-confirmation__meta">
-            <strong>Precio base:</strong> ${formatUsd(model.basePrice)} + IVA<br />
+            <strong>Precio base:</strong> ${formatUsd(model.basePrice)}<br />
             <strong>Entrada (${Math.round(entryPct * 100)}%):</strong> ${formatUsd(entryAmount)} (tu auto usado puede cubrir parte o el total)
           </p>
         `;
