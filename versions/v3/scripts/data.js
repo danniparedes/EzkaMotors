@@ -150,8 +150,8 @@
         shortAnswer: 'China, importa Asia Motors',
         image: 'assets/images/faq/faq-ev6-origin.jpg',
         alt: 'Vista posterior tres cuartos del SUV eléctrico Skyworth EV6 II',
-        width: 1000,
-        height: 647,
+        width: 1046,
+        height: 679,
         detail:
           'Los vehículos provienen de fabricantes líderes en China (Skyworth y BAW) y son importados oficialmente a Ecuador con el respaldo comercial y técnico de Asia Motors.',
       },
@@ -231,8 +231,8 @@
         shortAnswer: 'Av. Eloy Alfaro y 6 de Diciembre.',
         image: 'assets/images/faq/faq-ev6-origin.jpg',
         alt: 'Skyworth EV6 II exhibido en exterior',
-        width: 1000,
-        height: 647,
+        width: 1046,
+        height: 679,
         detail:
           'Te esperamos en Edificio Monasterio, planta baja, Quito. Atendemos de lunes a viernes de 09h00 a 18h00 y sábados de 10h00 a 13h00.',
       },

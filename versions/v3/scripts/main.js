@@ -2,7 +2,8 @@
  * @file scripts/main.js
  * @description Application bootstrap for the Ezka Motors landing page.
  * Wires sticky header elevation, accessible mobile navigation drawer,
- * carousel controllers, and delegated modal triggers.
+ * unified diagonal slant synchronization, carousel controllers, and
+ * delegated modal triggers.
  */
 
 (function initEzkaApplication(global) {
@@ -106,6 +107,68 @@
   }
 
   /**
+   * Keeps every content-sized slanted element locked to the exact same visual
+   * inclination angle defined by `--slant-ratio` in `styles/tokens.css`.
+   * Writes each element's rendered height to `--slant-height` so CSS
+   * `clip-path: polygon(...)` computes `height * tan(theta)` accurately across
+   * viewport resizes, slide changes, and dynamic font scaling.
+   *
+   * Hidden elements (`offsetHeight === 0`) are skipped so CSS fallbacks remain
+   * intact until the element becomes visible.
+   *
+   * @returns {void}
+   */
+  function initUnifiedSlantGeometry() {
+    const elements = document.querySelectorAll(
+      '.btn--slanted, .hero__ribbon, .route-callout, .agenda-band'
+    );
+    if (!elements.length) return;
+
+    const lastHeights = new WeakMap();
+
+    /**
+     * Measures and writes `--slant-height` for a single slanted element when
+     * its rendered height has changed meaningfully.
+     *
+     * @param {HTMLElement} element - Target slanted element.
+     * @returns {void}
+     */
+    function syncElement(element) {
+      const height = element.offsetHeight;
+      if (height <= 0) return;
+
+      const rounded = Math.round(height * 100) / 100;
+      const previous = lastHeights.get(element);
+      if (previous !== undefined && Math.abs(previous - rounded) < 0.5) return;
+
+      lastHeights.set(element, rounded);
+      element.style.setProperty('--slant-height', `${rounded}px`);
+    }
+
+    const syncAll = () => {
+      elements.forEach(syncElement);
+    };
+
+    syncAll();
+
+    if (typeof global.ResizeObserver === 'function') {
+      const observer = new global.ResizeObserver((entries) => {
+        entries.forEach((entry) => {
+          syncElement(entry.target);
+        });
+      });
+
+      elements.forEach((element) => observer.observe(element));
+    } else {
+      window.addEventListener('resize', syncAll, { passive: true });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncAll).catch(() => {});
+    }
+  }
+
+  /**
    * Bootstraps all UI modules once the DOM is parsed.
    *
    * @returns {void}
@@ -113,6 +176,7 @@
   function bootstrap() {
     initHeaderScrollState();
     initMobileDrawer();
+    initUnifiedSlantGeometry();
 
     if (EzkaApp.carousels) {
       EzkaApp.carousels.initHeroCarousel();

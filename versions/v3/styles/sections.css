@@ -44,6 +44,7 @@
 }
 
 .site-header__cta {
+  --slant-height: 40px;
   flex-shrink: 0;
   min-height: 40px;
   padding-block: 0.5rem;
@@ -135,11 +136,22 @@
 }
 
 .hero__ribbon {
+  --hero-ribbon-height: clamp(230px, 28vw, 355px);
+  /* Compute horizontal inset from actual ribbon height rather than width % so
+     the diagonal stays parallel to the slanted buttons on desktop and mobile. */
+  --slant-offset: calc(
+    var(--slant-height, var(--hero-ribbon-height)) * var(--slant-ratio)
+  );
   position: relative;
   width: 100%;
-  min-height: clamp(230px, 28vw, 355px);
+  min-height: var(--hero-ribbon-height);
   background-image: var(--gradient-hero-ribbon);
-  clip-path: polygon(9.5% 0, 100% 0, 90.5% 100%, 0 100%);
+  clip-path: polygon(
+    var(--slant-offset) 0,
+    100% 0,
+    calc(100% - var(--slant-offset)) 100%,
+    0 100%
+  );
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
@@ -333,12 +345,18 @@
 }
 
 .route-callout {
+  --slant-offset: calc(var(--slant-height, 186px) * var(--slant-ratio));
   width: min(465px, 92%);
   margin-left: clamp(0rem, 2.5vw, 1.5rem);
   padding: 2rem 3.75rem 2.25rem 4.25rem;
   background-image: var(--gradient-route-card);
   color: var(--color-ink-inverse);
-  clip-path: polygon(13% 0, 100% 0, 87% 100%, 0 100%);
+  clip-path: polygon(
+    var(--slant-offset) 0,
+    100% 0,
+    calc(100% - var(--slant-offset)) 100%,
+    0 100%
+  );
   box-shadow: 0 18px 34px rgba(8, 30, 66, 0.25);
 }
 
@@ -469,12 +487,14 @@
 }
 
 .agenda-band {
+  --slant-offset: calc(var(--slant-height, 316px) * var(--slant-ratio));
   width: min(92%, 1175px);
   padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1.75rem, 5vw, 4.5rem)
-    clamp(2.25rem, 4vw, 3.5rem) clamp(3.5rem, 11vw, 9.5rem);
+    clamp(2.25rem, 4vw, 3.5rem)
+    calc(var(--slant-offset) + clamp(1.75rem, 3.5vw, 3.25rem));
   background-image: var(--gradient-agenda-band);
   color: var(--color-ink-inverse);
-  clip-path: polygon(13.5% 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(var(--slant-offset) 0, 100% 0, 100% 100%, 0 100%);
   text-align: center;
 }
 
@@ -591,13 +611,18 @@
   width: 100%;
 }
 
+/* Because each editorial photo has a fixed aspect-ratio (W / H), scaling
+   --slant-ratio by (H / W) locks both diagonal cuts to the exact brand angle
+   across desktop, tablet, and mobile viewports alike. */
 .editorial-split__media--slant-left {
-  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+  --slant-pct: calc(var(--slant-ratio) * 801 / 1200 * 100%);
+  clip-path: polygon(var(--slant-pct) 0, 100% 0, 100% 100%, 0 100%);
   aspect-ratio: 1200 / 801;
 }
 
 .editorial-split__media--slant-right {
-  clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+  --slant-pct: calc(var(--slant-ratio) * 1013 / 1800 * 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant-pct)) 100%, 0 100%);
   aspect-ratio: 1800 / 1013;
 }
 
@@ -812,8 +837,7 @@
 
   .agenda-band {
     width: calc(100% - var(--gutter-x));
-    clip-path: polygon(12.5% 0, 100% 0, 100% 100%, 0 100%);
-    padding-left: clamp(3rem, 14vw, 7.5rem);
+    padding-left: calc(var(--slant-offset) + clamp(1.25rem, 3vw, 2.5rem));
     padding-right: clamp(1.25rem, 4vw, 3rem);
   }
 }
@@ -849,10 +873,10 @@
   }
 
   .route-callout {
+    --slant-height: 164px;
     width: 100%;
     margin-left: 0;
-    padding: 1.75rem 2.25rem;
-    clip-path: polygon(6% 0, 100% 0, 94% 100%, 0 100%);
+    padding: 1.75rem 3rem 1.75rem 3.75rem;
   }
 
   .editorial-split,
@@ -874,12 +898,10 @@
 
   .editorial-split__media--slant-left {
     margin-left: auto;
-    clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .editorial-split__media--slant-right {
     margin-right: auto;
-    clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
   }
 
   .editorial-split__content {
@@ -894,9 +916,15 @@
   }
 
   .agenda-band {
+    --slant-height: 224px;
     width: 100%;
-    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
-    padding: var(--space-6) clamp(3.5rem, 11vw, 6.25rem) var(--space-5);
+    clip-path: polygon(
+      var(--slant-offset) 0,
+      100% 0,
+      calc(100% - var(--slant-offset)) 100%,
+      0 100%
+    );
+    padding: var(--space-6) clamp(4.25rem, 11.5vw, 6.25rem) var(--space-5);
   }
 
   .agenda-steps {
@@ -929,9 +957,10 @@
   }
 
   .hero__ribbon {
-    min-height: 185px;
-    clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
-    padding: var(--space-4);
+    --hero-ribbon-height: 185px;
+    /* Extra right inset keeps the top-right brand mark clear of the unified
+       17.65deg right diagonal edge on narrow mobile viewports */
+    padding: var(--space-4) clamp(1.75rem, 7vw, 2.5rem);
   }
 
   .hero__vehicle-wrap {
@@ -970,8 +999,8 @@
   }
 
   .agenda-band {
-    clip-path: polygon(11% 0, 100% 0, 89% 100%, 0 100%);
-    padding: var(--space-5) clamp(1.875rem, 9.5vw, 3.75rem);
+    --slant-height: 196px;
+    padding: var(--space-5) clamp(2.875rem, 13vw, 4.25rem);
   }
 
   .agenda-steps {

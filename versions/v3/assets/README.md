@@ -42,7 +42,7 @@ Registered in `styles/fonts.css` and mapped in `styles/tokens.css`:
 | `assets/icons/` | `icon-repuestos.svg` | Value pillar — Repuestos |
 | `assets/images/hero/` | `hero-ev6-ii.png` (`1800×856`) | Hero slider — Scene 1 (Skyworth EV6 II, exported from `Skyworth.psd`) |
 | `assets/images/route/` | `route-baw-212.jpg` | "¿Cómo es tu ruta?" slide 1 |
-| `assets/images/models/` | `model-ev6-ii.png` (`835×365`) | Model comparison — EV6 II |
+| `assets/images/models/` | `model-ev6-ii.png` (`785×350`) | Model comparison — EV6 II |
 | `assets/images/models/` | `model-baw-212.png` (`940×444`) | Model comparison & Hero slider — Scene 2 (BAW 212) |
 | `assets/images/editorial/` | `editorial-ev-charging.jpg` | "¿Tu primer eléctrico?" split |
 | `assets/images/editorial/` | `editorial-financing.jpg` (`1800×1013`) | "Elige cómo pagar" split (optimized from `Car service.jpg`) |

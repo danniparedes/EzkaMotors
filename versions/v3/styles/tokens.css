@@ -263,8 +263,12 @@
 
   /* -------------------------------------------------------------------------
    * Geometry, Elevation & Motion
+   * Universal slant slope (tan 17.65deg = 14px / 44px) shared across every
+   * slanted button, hero ribbon, route callout, agenda band, and editorial
+   * photo so all diagonal cuts stay strictly parallel at every breakpoint.
    * ---------------------------------------------------------------------- */
-  --slant-btn-offset: 14px;
+  --slant-ratio: 0.3182;
+  --slant-btn-offset: calc(44px * var(--slant-ratio));
   --radius-pill: 9999px;
 
   --shadow-map: 0 18px 42px rgba(0, 26, 48, 0.34);

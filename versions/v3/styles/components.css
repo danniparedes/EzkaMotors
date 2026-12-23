@@ -103,11 +103,14 @@
 }
 
 .btn--slanted {
+  /* Derive horizontal inset from height * --slant-ratio so every button height
+     shares the exact same diagonal inclination as the hero and section bands. */
+  --slant-offset: calc(var(--slant-height, 44px) * var(--slant-ratio));
   padding-inline: 2rem;
   clip-path: polygon(
-    var(--slant-btn-offset) 0,
+    var(--slant-offset) 0,
     100% 0,
-    calc(100% - var(--slant-btn-offset)) 100%,
+    calc(100% - var(--slant-offset)) 100%,
     0 100%
   );
 }
