@@ -100,7 +100,7 @@
       points: [
         'Importación directa y homologación oficial para Ecuador.',
         'Asesoría personalizada en selección de modelo, carga eléctrica y financiamiento.',
-        'Atención presencial en nuestro showroom de Quito y canales digitales.',
+        'Atención presencial en Av. Eloy Alfaro N33-231 y Av. 6 de Diciembre, Edificio Monasterio Plaza, PB (Quito), por WhatsApp (+593 96 282 5736) y correo (ventas@ezkamotors.com).',
       ],
     },
     garantia: {
@@ -212,7 +212,7 @@
         width: 1000,
         height: 562,
         detail:
-          'Agenda tu día y modelo preferido en línea. Confirmaremos tu horario y solo deberás acudir a nuestro showroom en Quito con tu licencia de conducir vigente.',
+          'Agenda tu día y modelo preferido en línea o por WhatsApp al +593 96 282 5736. Confirmaremos tu horario y solo deberás acudir a nuestro showroom en Av. Eloy Alfaro N33-231 y Av. 6 de Diciembre, Edificio Monasterio Plaza, PB, Quito, con tu licencia de conducir vigente.',
       },
       {
         id: 'mantenimiento-ev',
@@ -228,13 +228,13 @@
       {
         id: 'showroom-quito',
         question: '¿Dónde puedo ver los modelos?',
-        shortAnswer: 'Av. Eloy Alfaro y 6 de Diciembre.',
+        shortAnswer: 'Av. Eloy Alfaro N33-231 y Av. 6 de Diciembre.',
         image: 'assets/images/faq/faq-ev6-origin.jpg',
         alt: 'Skyworth EV6 II exhibido en exterior',
         width: 1046,
         height: 679,
         detail:
-          'Te esperamos en Edificio Monasterio, planta baja, Quito. Atendemos de lunes a viernes de 09h00 a 18h00 y sábados de 10h00 a 13h00.',
+          'Te esperamos en Av. Eloy Alfaro N33-231 y Av. 6 de Diciembre. Edificio Monasterio Plaza, PB, Quito. Atendemos de lunes a viernes de 09h00 a 18h00 y sábados de 10h00 a 13h00. También puedes escribirnos por WhatsApp al +593 96 282 5736 o al correo ventas@ezkamotors.com.',
       },
     ],
   ];
@@ -279,9 +279,11 @@
    */
   const SHOWROOM = {
     name: 'Showroom Ezka Motors Quito',
-    address: 'Av. Eloy Alfaro y 6 de Diciembre, Edificio Monasterio, planta baja, Quito.',
-    phone: '099 747 0225',
-    phoneHref: '+593997470225',
+    address:
+      'Av. Eloy Alfaro N33-231 y Av. 6 de Diciembre. Edificio Monasterio Plaza, PB.',
+    phone: '+593 96 282 5736',
+    phoneHref: '+593962825736',
+    whatsappUrl: 'https://wa.me/593962825736',
     email: 'ventas@ezkamotors.com',
     hoursWeek: 'De lunes a viernes, de 09h00 a 18h00',
     hoursSaturday: 'Sábados, de 10h00 a 13h00',

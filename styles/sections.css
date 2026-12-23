@@ -737,9 +737,14 @@
   color: var(--color-ink-inverse);
 }
 
-.showroom-info__email {
+.showroom-info__email,
+.showroom-info__link {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.showroom-info__link:hover {
+  text-decoration-thickness: 2px;
 }
 
 .showroom-info__hours-title {
@@ -815,6 +820,35 @@
   background-color: rgba(255, 255, 255, 0.16);
 }
 
+.site-footer__contact {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-ink-inverse-soft);
+}
+
+.site-footer__contact-item span {
+  font-weight: 700;
+  color: var(--color-ink-inverse);
+}
+
+.site-footer__contact-link {
+  color: var(--color-ink-inverse);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer__contact-link:hover {
+  text-decoration-thickness: 2px;
+}
+
 /* ---------------------------------------------------------------------------
  * Responsive Breakpoints
  * ------------------------------------------------------------------------ */
@@ -835,10 +869,17 @@
     width: min(760px, 92%);
   }
 
+  /* Remove the diagonal slant on tablet and mobile so the band renders as a
+     clean centered rectangle aligned with the page container gutters */
+  .agenda-band-outer {
+    justify-content: center;
+    padding-inline: var(--gutter-x);
+  }
+
   .agenda-band {
-    width: calc(100% - var(--gutter-x));
-    padding-left: calc(var(--slant-offset) + clamp(1.25rem, 3vw, 2.5rem));
-    padding-right: clamp(1.25rem, 4vw, 3rem);
+    width: 100%;
+    clip-path: none;
+    padding: clamp(2.25rem, 4.5vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
   }
 }
 
@@ -908,23 +949,8 @@
     padding-inline: var(--gutter-x);
   }
 
-  /* Center the slanted band as a symmetric parallelogram on tablet/mobile so
-     both left and right edges share the brand diagonal inclination evenly */
-  .agenda-band-outer {
-    justify-content: center;
-    padding-inline: var(--gutter-x);
-  }
-
   .agenda-band {
-    --slant-height: 224px;
-    width: 100%;
-    clip-path: polygon(
-      var(--slant-offset) 0,
-      100% 0,
-      calc(100% - var(--slant-offset)) 100%,
-      0 100%
-    );
-    padding: var(--space-6) clamp(4.25rem, 11.5vw, 6.25rem) var(--space-5);
+    padding: var(--space-6) var(--space-5) var(--space-5);
   }
 
   .agenda-steps {
@@ -992,15 +1018,10 @@
     grid-template-columns: 1fr;
   }
 
-  /* Compact centered parallelogram on phones so all 3 horizontal steps and
-     connecting hairlines sit balanced between both slanted edges */
-  .agenda-band-outer {
-    padding-inline: var(--space-3);
-  }
-
+  /* Keep compact balanced padding on phones without slant insets so all 3
+     horizontal steps and connecting hairlines have generous breathing room */
   .agenda-band {
-    --slant-height: 196px;
-    padding: var(--space-5) clamp(2.875rem, 13vw, 4.25rem);
+    padding: var(--space-5) var(--space-4);
   }
 
   .agenda-steps {

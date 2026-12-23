@@ -17,6 +17,25 @@
       content="Ezka Motors en Quito, Ecuador. Conoce el Skyworth EV6 II 100% eléctrico y el BAW 212 4x4 con respaldo Asia Motors. Agenda tu test drive hoy."
     />
 
+    <!-- LocalBusiness structured data with official Quito showroom contact details -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoDealer",
+        "name": "Ezka Motors",
+        "description": "Concesionario en Quito, Ecuador de Skyworth EV6 II 100% eléctrico y BAW 212 4x4 con respaldo Asia Motors.",
+        "email": "mailto:ventas@ezkamotors.com",
+        "telephone": "+593962825736",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Eloy Alfaro N33-231 y Av. 6 de Diciembre. Edificio Monasterio Plaza, PB.",
+          "addressLocality": "Quito",
+          "addressCountry": "EC"
+        },
+        "openingHours": ["Mo-Fr 09:00-18:00", "Sa 10:00-13:00"]
+      }
+    </script>
+
     <!-- Display font via Google Fonts (Bliss Pro, Manrope & Source Sans Variable load locally via styles/fonts.css) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -293,6 +312,31 @@
         >
           Agenda tu prueba
         </button>
+
+        <div class="mobile-drawer__contact" aria-label="Contacto Ezka Motors Quito">
+          <p class="mobile-drawer__contact-item">
+            <strong>WhatsApp:</strong>
+            <a
+              class="mobile-drawer__contact-link"
+              href="https://wa.me/593962825736"
+              target="_blank"
+              rel="noopener noreferrer"
+              >+593 96 282 5736</a
+            >
+          </p>
+          <p class="mobile-drawer__contact-item">
+            <strong>Correo:</strong>
+            <a
+              class="mobile-drawer__contact-link"
+              href="mailto:ventas@ezkamotors.com"
+              >ventas@ezkamotors.com</a
+            >
+          </p>
+          <p class="mobile-drawer__contact-item">
+            <strong>Dirección:</strong> Av. Eloy Alfaro N33-231 y Av. 6 de Diciembre.
+            Edificio Monasterio Plaza, PB.
+          </p>
+        </div>
       </div>
     </div>
 
@@ -1212,17 +1256,26 @@
               >
                 <div>
                   <p>
-                    Av. Eloy Alfaro y 6 de Diciembre, Edificio Monasterio, planta
-                    baja, Quito.
+                    Dirección: Av. Eloy Alfaro N33-231 y Av. 6 de Diciembre.
+                    Edificio Monasterio Plaza, PB.
                   </p>
-                  <p>T. <a href="tel:+593997470225">099 747 0225.</a></p>
                   <p>
+                    WhatsApp:
                     <a
-                      class="showroom-info__email"
-                      href="mailto:ventas@ezkamotors.com"
+                      class="showroom-info__link"
+                      href="https://wa.me/593962825736"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      >+593 96 282 5736</a
                     >
-                      ventas@ezkamotors.com.
-                    </a>
+                  </p>
+                  <p>
+                    Correo:
+                    <a
+                      class="showroom-info__email showroom-info__link"
+                      href="mailto:ventas@ezkamotors.com"
+                      >ventas@ezkamotors.com</a
+                    >
                   </p>
                 </div>
 
@@ -1325,7 +1378,7 @@
               <button
                 type="button"
                 class="social-link"
-                aria-label="Cotizar por WhatsApp"
+                aria-label="Cotizar por WhatsApp al +593 96 282 5736"
                 data-open-modal="whatsapp"
                 data-model="Consulta general"
               >
@@ -1382,6 +1435,34 @@
                 </svg>
               </button>
             </div>
+          </div>
+
+          <div
+            class="container container--wide site-footer__contact"
+            aria-label="Información de contacto"
+          >
+            <p class="site-footer__contact-item">
+              <span>Dirección:</span> Av. Eloy Alfaro N33-231 y Av. 6 de Diciembre.
+              Edificio Monasterio Plaza, PB.
+            </p>
+            <p class="site-footer__contact-item">
+              <span>WhatsApp:</span>
+              <a
+                class="site-footer__contact-link"
+                href="https://wa.me/593962825736"
+                target="_blank"
+                rel="noopener noreferrer"
+                >+593 96 282 5736</a
+              >
+            </p>
+            <p class="site-footer__contact-item">
+              <span>Correo:</span>
+              <a
+                class="site-footer__contact-link"
+                href="mailto:ventas@ezkamotors.com"
+                >ventas@ezkamotors.com</a
+              >
+            </p>
           </div>
         </footer>
       </div>

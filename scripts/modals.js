@@ -57,6 +57,66 @@
   }
 
   /**
+   * Builds a prefilled WhatsApp link targeting the official Ezka Motors number.
+   *
+   * @param {string} message - Message body to prefill in WhatsApp.
+   * @returns {string} Encoded `wa.me` URL.
+   */
+  function buildWhatsAppHref(message) {
+    const base = EzkaApp.data.SHOWROOM.whatsappUrl;
+    const text = String(message || '').trim();
+    return text ? `${base}?text=${encodeURIComponent(text)}` : base;
+  }
+
+  /**
+   * Builds a prefilled `mailto:` link targeting the official sales email.
+   *
+   * @param {string} subject - Email subject line.
+   * @param {string} body - Email message body.
+   * @returns {string} Encoded `mailto:` URI.
+   */
+  function buildMailtoHref(subject, body) {
+    const email = EzkaApp.data.SHOWROOM.email;
+    const params = [];
+    if (subject) params.push(`subject=${encodeURIComponent(subject)}`);
+    if (body) params.push(`body=${encodeURIComponent(body)}`);
+    return params.length ? `mailto:${email}?${params.join('&')}` : `mailto:${email}`;
+  }
+
+  /**
+   * Renders a compact, accessible contact summary block sourced directly from
+   * `EzkaApp.data.SHOWROOM` so every modal stays in sync with official details.
+   *
+   * @returns {string} Sanitized HTML string for the modal contact card.
+   */
+  function renderContactCardHtml() {
+    const showroom = EzkaApp.data.SHOWROOM;
+    return `
+      <div class="modal-contact-card" aria-label="Contacto directo Ezka Motors">
+        <p class="modal-contact-card__row">
+          <strong>WhatsApp:</strong>
+          <a
+            class="modal-contact-card__link"
+            href="${escapeHtml(showroom.whatsappUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >${escapeHtml(showroom.phone)}</a>
+        </p>
+        <p class="modal-contact-card__row">
+          <strong>Correo:</strong>
+          <a
+            class="modal-contact-card__link"
+            href="mailto:${escapeHtml(showroom.email)}"
+          >${escapeHtml(showroom.email)}</a>
+        </p>
+        <p class="modal-contact-card__row">
+          <strong>Dirección:</strong> ${escapeHtml(showroom.address)}
+        </p>
+      </div>
+    `;
+  }
+
+  /**
    * Builds the modal controller attached to the `#ezka-modal` shell.
    * Handles focus trapping, Escape dismissal, backdrop click dismissal,
    * and focus restoration to the invoking trigger element.
@@ -117,12 +177,13 @@
     function renderTestDriveModal(preselectedModel) {
       const selected = preselectedModel || 'Skyworth EV6 II';
       const minDate = getTomorrowIsoDate();
+      const showroom = EzkaApp.data.SHOWROOM;
 
       setContent(
         'Agenda tu prueba',
         'Reserva tu test drive en Quito',
         `
-          <p>Elige tu modelo y el día que prefieres visitarnos. Recuerda traer tu licencia de conducir vigente.</p>
+          <p>Elige tu modelo y el día que prefieres visitarnos en <strong>${escapeHtml(showroom.address)}</strong>. Recuerda traer tu licencia de conducir vigente.</p>
           <form class="demo-form" data-test-drive-form>
             <div class="form-field">
               <label for="td-model">Modelo de interés</label>
@@ -157,12 +218,10 @@
               </div>
             </div>
             <div class="modal-actions">
-              <button type="submit" class="btn btn--dark">Confirmar solicitud (Demo)</button>
+              <button type="submit" class="btn btn--dark">Confirmar solicitud</button>
             </div>
           </form>
-          <p class="modal-dialog__notice">
-            Prototipo interactivo: esta reserva se simula localmente en el navegador y no se envía a un servidor real.
-          </p>
+          ${renderContactCardHtml()}
         `
       );
 
@@ -171,25 +230,46 @@
         form.addEventListener('submit', (event) => {
           event.preventDefault();
           const fd = new FormData(form);
-          const model = escapeHtml(fd.get('model') || '');
-          const date = escapeHtml(fd.get('date') || '');
-          const time = escapeHtml(fd.get('time') || '');
-          const name = escapeHtml(fd.get('name') || '');
+          const rawModel = String(fd.get('model') || '');
+          const rawDate = String(fd.get('date') || '');
+          const rawTime = String(fd.get('time') || '');
+          const rawName = String(fd.get('name') || '');
+          const rawPhone = String(fd.get('phone') || '');
+
+          const model = escapeHtml(rawModel);
+          const date = escapeHtml(rawDate);
+          const time = escapeHtml(rawTime);
+          const name = escapeHtml(rawName);
+          const waSummary = `Hola Ezka Motors, soy ${rawName} (${rawPhone}). Quiero confirmar mi test drive del ${rawModel} el ${rawDate} a las ${rawTime}.`;
+          const waHref = buildWhatsAppHref(waSummary);
+          const mailHref = buildMailtoHref(
+            `Solicitud de test drive — ${rawModel}`,
+            waSummary
+          );
 
           bodyEl.innerHTML = `
             <div class="demo-confirmation" role="status">
-              <p class="demo-confirmation__title">Solicitud registrada en modo demostración</p>
+              <p class="demo-confirmation__title">Solicitud lista para confirmar</p>
               <p class="demo-confirmation__meta">
                 <strong>Solicitante:</strong> ${name}<br />
                 <strong>Modelo:</strong> ${model}<br />
                 <strong>Fecha y hora:</strong> ${date} — ${time}<br />
-                <strong>Showroom:</strong> ${escapeHtml(EzkaApp.data.SHOWROOM.address)}
+                <strong>Showroom:</strong> ${escapeHtml(showroom.address)}<br />
+                <strong>WhatsApp:</strong> <a class="modal-contact-card__link" href="${escapeHtml(showroom.whatsappUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(showroom.phone)}</a><br />
+                <strong>Correo:</strong> <a class="modal-contact-card__link" href="mailto:${escapeHtml(showroom.email)}">${escapeHtml(showroom.email)}</a>
               </p>
             </div>
-            <p class="modal-dialog__notice">
-              Nota: Ningún dato fue transmitido fuera de este navegador. En producción, un asesor confirmaría tu cita por teléfono o WhatsApp.
-            </p>
             <div class="modal-actions">
+              <a
+                class="btn btn--gradient"
+                href="${escapeHtml(waHref)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Enviar por WhatsApp</a>
+              <a
+                class="btn btn--outline"
+                href="${escapeHtml(mailHref)}"
+              >Enviar por correo</a>
               <button type="button" class="btn btn--dark" data-modal-inline-close>Entendido</button>
             </div>
           `;
@@ -198,49 +278,98 @@
     }
 
     /**
-     * Renders the WhatsApp quote composer preview modal.
+     * Renders the WhatsApp quote composer modal wired to the official
+     * Ezka Motors WhatsApp number and sales email.
      *
      * @param {string} modelName - Selected vehicle or topic name.
      * @returns {void}
      */
     function renderWhatsAppModal(modelName) {
       const subject = modelName || 'Skyworth EV6 II';
+      const showroom = EzkaApp.data.SHOWROOM;
       const defaultMsg = `Hola Ezka Motors, me gustaría recibir una cotización para ${subject} en Quito.`;
+      const initialWaHref = buildWhatsAppHref(defaultMsg);
+      const initialMailHref = buildMailtoHref(
+        `Cotización ${subject} — Ezka Motors`,
+        defaultMsg
+      );
 
       setContent(
         'Asesoría por WhatsApp',
         'Cotiza por WhatsApp',
         `
-          <p>Personaliza tu mensaje de consulta para el equipo comercial en Quito (${escapeHtml(EzkaApp.data.SHOWROOM.phone)}).</p>
+          <p>Personaliza tu consulta para nuestro equipo comercial en Quito (<strong>${escapeHtml(showroom.phone)}</strong>).</p>
           <form class="demo-form" data-whatsapp-form>
             <div class="form-field">
               <label for="wa-message">Mensaje de cotización</label>
               <textarea id="wa-message" name="message" rows="3" required>${escapeHtml(defaultMsg)}</textarea>
             </div>
             <div class="modal-actions">
-              <button type="submit" class="btn btn--gradient">Previsualizar envío (Demo)</button>
+              <a
+                class="btn btn--gradient"
+                href="${escapeHtml(initialWaHref)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-whatsapp-send-link
+              >Enviar por WhatsApp</a>
+              <a
+                class="btn btn--outline"
+                href="${escapeHtml(initialMailHref)}"
+                data-whatsapp-mail-link
+              >Enviar por correo</a>
             </div>
           </form>
-          <p class="modal-dialog__notice">
-            Prototipo interactivo: muestra la vista previa del mensaje sin abrir servicios externos ni enviar datos reales.
-          </p>
+          ${renderContactCardHtml()}
         `
       );
 
       const form = bodyEl.querySelector('[data-whatsapp-form]');
+      const textarea = bodyEl.querySelector('#wa-message');
+      const waLink = bodyEl.querySelector('[data-whatsapp-send-link]');
+      const mailLink = bodyEl.querySelector('[data-whatsapp-mail-link]');
+
+      if (textarea && waLink && mailLink) {
+        textarea.addEventListener('input', () => {
+          const currentMsg = textarea.value.trim() || defaultMsg;
+          waLink.setAttribute('href', buildWhatsAppHref(currentMsg));
+          mailLink.setAttribute(
+            'href',
+            buildMailtoHref(`Cotización ${subject} — Ezka Motors`, currentMsg)
+          );
+        });
+      }
+
       if (form) {
         form.addEventListener('submit', (event) => {
           event.preventDefault();
-          const message = escapeHtml(new FormData(form).get('message') || '');
+          const rawMessage = String(new FormData(form).get('message') || defaultMsg).trim();
+          const message = escapeHtml(rawMessage);
+          const waHref = buildWhatsAppHref(rawMessage);
+          const mailHref = buildMailtoHref(
+            `Cotización ${subject} — Ezka Motors`,
+            rawMessage
+          );
+
           bodyEl.innerHTML = `
             <div class="demo-confirmation" role="status">
-              <p class="demo-confirmation__title">Vista previa de WhatsApp lista (Demo)</p>
+              <p class="demo-confirmation__title">Mensaje listo para enviar</p>
               <p class="demo-confirmation__meta">
-                <strong>Destino:</strong> Ezka Motors Quito (${escapeHtml(EzkaApp.data.SHOWROOM.phone)})<br />
+                <strong>WhatsApp:</strong> ${escapeHtml(showroom.phone)}<br />
+                <strong>Correo:</strong> ${escapeHtml(showroom.email)}<br />
                 <strong>Mensaje:</strong> "${message}"
               </p>
             </div>
             <div class="modal-actions">
+              <a
+                class="btn btn--gradient"
+                href="${escapeHtml(waHref)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Abrir en WhatsApp</a>
+              <a
+                class="btn btn--outline"
+                href="${escapeHtml(mailHref)}"
+              >Enviar por correo</a>
               <button type="button" class="btn btn--dark" data-modal-inline-close>Cerrar</button>
             </div>
           `;
@@ -296,16 +425,27 @@
               >
                 Agendar asesoría en showroom
               </button>
+              <a
+                class="btn btn--gradient"
+                href="${escapeHtml(EzkaApp.data.SHOWROOM.whatsappUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-financing-wa-link
+              >
+                Cotizar por WhatsApp
+              </a>
             </div>
           </form>
+          ${renderContactCardHtml()}
           <p class="modal-dialog__notice">
-            Cálculo referencial de demostración; no incluye seguro ni condiciones finales de la entidad financiera.
+            Cálculo referencial; no incluye seguro ni condiciones finales de la entidad financiera.
           </p>
         `
       );
 
       const form = bodyEl.querySelector('[data-financing-form]');
       const summary = bodyEl.querySelector('[data-financing-summary]');
+      const waLink = bodyEl.querySelector('[data-financing-wa-link]');
       if (!form || !summary) return;
 
       const updateEstimate = () => {
@@ -328,6 +468,11 @@
             <strong>Entrada (${Math.round(entryPct * 100)}%):</strong> ${formatUsd(entryAmount)} (tu auto usado puede cubrir parte o el total)
           </p>
         `;
+
+        if (waLink) {
+          const quoteMsg = `Hola Ezka Motors, quiero cotizar financiamiento para el ${model.name} con ${Math.round(entryPct * 100)}% de entrada a ${months} meses.`;
+          waLink.setAttribute('href', buildWhatsAppHref(quoteMsg));
+        }
       };
 
       form.addEventListener('change', updateEstimate);
@@ -431,9 +576,18 @@
         `
           <p>${escapeHtml(pillar.summary)}</p>
           <div class="demo-form">${itemsHtml}</div>
+          ${renderContactCardHtml()}
           <div class="modal-actions">
             <button type="button" class="btn btn--dark" data-switch-modal="test-drive">
               Agenda tu visita
+            </button>
+            <button
+              type="button"
+              class="btn btn--muted"
+              data-switch-modal="whatsapp"
+              data-switch-model="${escapeHtml(pillar.title)}"
+            >
+              Cotiza por WhatsApp
             </button>
           </div>
         `
@@ -488,16 +642,33 @@
       const item = EzkaApp.data.FAQ_BY_ID[faqId];
       if (!item) return;
 
+      const isShowroomFaq = faqId === 'showroom-quito';
+      const contactExtraHtml = isShowroomFaq ? renderContactCardHtml() : '';
+      const directionsBtnHtml = isShowroomFaq
+        ? `
+            <a
+              class="btn btn--outline"
+              href="${escapeHtml(EzkaApp.data.SHOWROOM.directionsUrl)}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cómo llegar
+            </a>
+          `
+        : '';
+
       setContent(
         'Pregunta frecuente',
         item.question,
         `
           <p><strong>${escapeHtml(item.shortAnswer)}</strong></p>
           <p class="modal-dialog__paragraph">${escapeHtml(item.detail)}</p>
+          ${contactExtraHtml}
           <div class="modal-actions">
             <button type="button" class="btn btn--dark" data-switch-modal="test-drive">
               Agenda tu prueba
             </button>
+            ${directionsBtnHtml}
             <button type="button" class="btn btn--muted" data-modal-inline-close>
               Cerrar
             </button>
@@ -507,7 +678,8 @@
     }
 
     /**
-     * Renders a prototype notice for external social media links.
+     * Renders a prototype notice for external social media links along with
+     * direct official contact channels.
      *
      * @param {string} network - Social network name.
      * @returns {void}
@@ -518,11 +690,17 @@
         'Canales oficiales',
         `Ezka Motors en ${label}`,
         `
-          <p>Conecta con Ezka Motors Ecuador en ${escapeHtml(label)} para conocer novedades del Skyworth EV6 II y el BAW 212.</p>
-          <p class="modal-dialog__notice">
-            Prototipo interactivo: enlace social informativo sin redirección externa configurada.
-          </p>
+          <p>Conecta con Ezka Motors Ecuador en ${escapeHtml(label)} o contáctanos directamente para conocer más sobre el Skyworth EV6 II y el BAW 212.</p>
+          ${renderContactCardHtml()}
           <div class="modal-actions">
+            <button
+              type="button"
+              class="btn btn--gradient"
+              data-switch-modal="whatsapp"
+              data-switch-model="Consulta desde ${escapeHtml(label)}"
+            >
+              Cotiza por WhatsApp
+            </button>
             <button type="button" class="btn btn--dark" data-modal-inline-close>Cerrar</button>
           </div>
         `
