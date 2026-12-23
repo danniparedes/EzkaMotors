@@ -41,13 +41,22 @@
       shortName: 'EV6 II',
       basePrice: 26990,
       priceLabel: 'Desde $26.990',
-      tagline: 'SUV 100% eléctrico con amplia autonomía y espacio familiar.',
+      tagline:
+        'SUV 100% eléctrico con amplia autonomía, descarga externa V2L y espacio familiar.',
+      specSheet: {
+        url: 'assets/docs/ficha-tecnica-skyworth-ev6-ii.pdf',
+        filename: 'Ficha-Tecnica-Skyworth-EV6-II.pdf',
+      },
       specs: [
         { label: 'Precio referencial', value: 'Desde $26.990' },
-        { label: 'Autonomía', value: '430 km' },
-        { label: 'Potencia', value: '170 kW' },
-        { label: 'Batería', value: 'Litio ternario 54,75 kWh' },
-        { label: 'Maletero', value: 'Desde 467 L' },
+        { label: 'Autonomía eléctrica', value: '430 km' },
+        { label: 'Potencia / Torque', value: '170 kW / 310 N·m' },
+        { label: 'Aceleración 0–100 km/h', value: '7,9 s (máx. 150 km/h)' },
+        { label: 'Batería', value: 'Litio ternario 54,75 kWh (térmica)' },
+        { label: 'Carga y energía externa', value: 'Lenta 9 h · Rápida · V2L (CA)' },
+        { label: 'Consumo energético', value: '14,5 kWh / 100 km' },
+        { label: 'Maletero', value: '467 – 1.141 L' },
+        { label: 'Equipamiento', value: 'Pantalla táctil 12,8" · LED · Cámara HD' },
         { label: 'Importador', value: 'Asia Motors Ecuador' },
       ],
     },
@@ -55,15 +64,25 @@
       id: 'baw-212',
       name: 'BAW 212',
       shortName: 'BAW 212',
+      version: 'Versión Machinist',
       basePrice: 54990,
       priceLabel: 'Desde $54.990',
-      tagline: 'Todoterreno 4x4 diseñado para rutas exigentes fuera del asfalto.',
+      tagline:
+        'Todoterreno 4x4 con chasis de largueros y bloqueos de diferencial para rutas exigentes.',
+      specSheet: {
+        url: 'assets/docs/ficha-tecnica-baw-212.pdf',
+        filename: 'Ficha-Tecnica-BAW-212-Machinist.pdf',
+      },
       specs: [
         { label: 'Precio referencial', value: 'Desde $54.990' },
-        { label: 'Potencia', value: '252 HP' },
-        { label: 'Torque máximo', value: '410 N·m' },
-        { label: 'Capacidad de vadeo', value: '850 mm' },
-        { label: 'Tracción', value: '4x4 con modos todoterreno' },
+        { label: 'Motor y transmisión', value: '2.0T Turbo · Automática 8AT' },
+        { label: 'Potencia / Torque', value: '252 HP / 410 N·m' },
+        { label: 'Tracción y bloqueos', value: '4x4 Part-Time · Dif. central y trasero' },
+        { label: 'Modos de conducción', value: '8 modos (Nieve, Arena, Rocas, Lodo, Vadeo)' },
+        { label: 'Capacidad de vadeo', value: '850 mm (despeje 235 mm)' },
+        { label: 'Maletero / Remolque', value: '450 L / hasta 2,5 T' },
+        { label: 'Interior y pantallas', value: 'Clúster 10,25" · Táctil 12,3" · Carga 50 W' },
+        { label: 'Garantía oficial', value: '5 años o 150.000 km' },
         { label: 'Respaldo', value: 'Asia Motors Ecuador' },
       ],
     },
@@ -90,7 +109,7 @@
       summary:
         'Cada vehículo cuenta con cobertura oficial de fábrica y seguimiento técnico programado para resguardar el rendimiento de tu inversión.',
       points: [
-        'Cobertura oficial para tren motriz y sistemas eléctricos de alto voltaje.',
+        'Cobertura oficial de fábrica (5 años o 150.000 km en el BAW 212) para tren motriz y sistemas eléctricos de alto voltaje.',
         'Plan de mantenimientos preventivos claros y transparentes.',
         'Diagnóstico especializado con equipos aprobados por el fabricante.',
       ],
@@ -131,8 +150,8 @@
         shortAnswer: 'China, importa Asia Motors',
         image: 'assets/images/faq/faq-ev6-origin.jpg',
         alt: 'Vista posterior tres cuartos del SUV eléctrico Skyworth EV6 II',
-        width: 1000,
-        height: 647,
+        width: 1046,
+        height: 679,
         detail:
           'Los vehículos provienen de fabricantes líderes en China (Skyworth y BAW) y son importados oficialmente a Ecuador con el respaldo comercial y técnico de Asia Motors.',
       },
@@ -145,20 +164,20 @@
         width: 1600,
         height: 1067,
         detail:
-          'El EV6 II equipa una batería de litio ternario de 54,75 kWh con gestión térmica optimizada para ofrecer alta densidad energética, durabilidad y carga eficiente.',
+          'El EV6 II equipa una batería de litio ternario de 54,75 kWh con gestión térmica inteligente, consumo referencial de 14,5 kWh/100 km y descarga externa V2L (CA) para ofrecer alta eficiencia y durabilidad.',
       },
     ],
     [
       {
         id: 'carga-casa',
         question: '¿Cómo cargo el EV6 II en casa?',
-        shortAnswer: 'Cargador doméstico AC 220V.',
+        shortAnswer: 'Carga lenta en 9 horas + descarga V2L.',
         image: 'assets/images/editorial/editorial-ev-charging.jpg',
         alt: 'Conexión de cargador eléctrico al puerto del vehículo',
         width: 1200,
         height: 801,
         detail:
-          'Puedes instalar un punto de carga doméstico AC en tu domicilio y recargar durante la noche con comodidad. Nuestro equipo de asesoría te orienta con los requisitos eléctricos.',
+          'El Skyworth EV6 II incluye puerto de carga lenta (9 horas para carga completa en domicilio), puerto de carga rápida y descarga externa V2L (CA) para alimentar equipos eléctricos. Nuestro equipo de asesoría te orienta con la instalación en casa.',
       },
       {
         id: 'parte-de-pago',
@@ -180,7 +199,7 @@
         width: 1600,
         height: 1068,
         detail:
-          'El BAW 212 combina un motor de 252 HP y 410 N·m con tracción 4x4 y 850 mm de capacidad de vadeo, pensado para caminos exigentes y expediciones fuera del asfalto.',
+          'El BAW 212 versión Machinist combina un motor 2.0T Turbo de 252 HP y 410 N·m con transmisión automática 8AT, tracción 4x4 conectable, bloqueos de diferencial central y trasero, 8 modos de conducción, 850 mm de vadeo y garantía oficial de 5 años o 150.000 km.',
       },
     ],
     [
@@ -212,8 +231,8 @@
         shortAnswer: 'Av. Eloy Alfaro y 6 de Diciembre.',
         image: 'assets/images/faq/faq-ev6-origin.jpg',
         alt: 'Skyworth EV6 II exhibido en exterior',
-        width: 1000,
-        height: 647,
+        width: 1046,
+        height: 679,
         detail:
           'Te esperamos en Edificio Monasterio, planta baja, Quito. Atendemos de lunes a viernes de 09h00 a 18h00 y sábados de 10h00 a 13h00.',
       },
@@ -239,15 +258,18 @@
     sections: [
       {
         label: '1. Carga diaria sin complicaciones',
-        value: 'Conecta en casa durante la noche y despierta cada mañana con carga completa.',
+        value:
+          'Conecta en casa durante la noche (carga lenta de 9 horas) y aprovecha el puerto de carga rápida y la descarga externa V2L (CA) cuando lo necesites.',
       },
       {
-        label: '2. Autonomía real de 430 km',
-        value: 'Cubre cómodamente tus trayectos semanales en Quito y escapadas de fin de semana.',
+        label: '2. Autonomía de hasta 430 km',
+        value:
+          'Cubre cómodamente tus trayectos semanales en Quito y escapadas de fin de semana.',
       },
       {
         label: '3. Ahorro en operación',
-        value: 'Menor costo por kilómetro y mantenimientos simplificados con respaldo local.',
+        value:
+          'Menor costo por kilómetro (14,5 kWh/100 km) y mantenimientos simplificados con respaldo local.',
       },
     ],
   };

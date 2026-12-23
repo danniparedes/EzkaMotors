@@ -93,12 +93,17 @@
 
   /**
    * Initializes scroll-reveal observers across all `[data-reveal]` elements
-   * currently in the document and kicks off the hero entrance sequence.
+   * currently in the document and optionally kicks off the hero entrance.
    *
+   * @param {{ deferHero?: boolean }} [options] - Set `deferHero: true` when an
+   *   initial page loader will invoke `triggerHeroEntrance()` on dismiss.
    * @returns {void}
    */
-  function initScrollReveals() {
-    triggerHeroEntrance();
+  function initScrollReveals(options) {
+    const config = options || {};
+    if (!config.deferHero) {
+      triggerHeroEntrance();
+    }
 
     const targets = Array.from(document.querySelectorAll('[data-reveal]'));
     if (!targets.length) {
@@ -153,6 +158,7 @@
 
   EzkaApp.animations = {
     initScrollReveals,
+    triggerHeroEntrance,
     animateContainer,
   };
 })(window);

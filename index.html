@@ -3,7 +3,7 @@
   @file index.html
   @description Semantic HTML5 entry point for the Ezka Motors Ecuador landing page.
   Structured into modular sections matching the supplied Ezka Motors reference design:
-  Header, Hero Slider (Skyworth EV6 II & BAW 212), Three-Pillar Value Row, Route Carousel (BAW 212 / EV6 II),
+  Branded Page Preloader, Header, Hero Slider (Skyworth EV6 II & BAW 212), Three-Pillar Value Row, Route Carousel (BAW 212 / EV6 II),
   Model Comparison Grid, Appointment Steps Banner, EV & Financing Editorial Splits,
   FAQ Carousel, Quito Showroom & Map, Footer, and Accessible Interactive Demo Modals.
 -->
@@ -32,9 +32,121 @@
     <link rel="stylesheet" href="styles/components.css" />
     <link rel="stylesheet" href="styles/sections.css" />
     <link rel="stylesheet" href="styles/animations.css" />
+
+    <!-- Progressive enhancement: hide the preloader immediately when JS is disabled -->
+    <noscript>
+      <style>
+        .page-loader {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
 
   <body>
+    <!-- =====================================================================
+         0. Branded Page Preloader (Logo & Dual-Ring Ezka Spinner)
+    ====================================================================== -->
+    <div
+      class="page-loader"
+      role="status"
+      aria-live="polite"
+      aria-label="Cargando Ezka Motors"
+      data-page-loader
+    >
+      <div class="page-loader__content">
+        <div class="page-loader__spinner">
+          <!-- Static neutral circular track -->
+          <svg
+            class="page-loader__ring"
+            viewBox="0 0 180 180"
+            width="180"
+            height="180"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle
+              cx="90"
+              cy="90"
+              r="82"
+              stroke="var(--color-loader-track)"
+              stroke-width="2.5"
+            />
+          </svg>
+
+          <!-- Primary clockwise Ezka brand gradient arc -->
+          <svg
+            class="page-loader__ring page-loader__ring--primary"
+            viewBox="0 0 180 180"
+            width="180"
+            height="180"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient
+                id="ezka-loader-gradient"
+                x1="12%"
+                y1="10%"
+                x2="92%"
+                y2="88%"
+              >
+                <stop offset="0%" stop-color="#6a46c8" />
+                <stop offset="45%" stop-color="#0e6fa3" />
+                <stop offset="78%" stop-color="#0094b6" />
+                <stop offset="100%" stop-color="#5cc7d6" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="90"
+              cy="90"
+              r="82"
+              stroke="url(#ezka-loader-gradient)"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-dasharray="195 321"
+            />
+          </svg>
+
+          <!-- Secondary counter-rotating cyan precision arc -->
+          <svg
+            class="page-loader__ring page-loader__ring--secondary"
+            viewBox="0 0 180 180"
+            width="180"
+            height="180"
+            fill="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle
+              cx="90"
+              cy="90"
+              r="71"
+              stroke="#0094b6"
+              stroke-opacity="0.45"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-dasharray="92 355"
+            />
+          </svg>
+
+          <!-- Centered EZKA Motors brand mark -->
+          <img
+            class="page-loader__logo"
+            src="assets/logos/logo-ezka.svg"
+            alt=""
+            width="116"
+            height="45"
+            decoding="sync"
+            fetchpriority="high"
+          />
+        </div>
+        <span class="page-loader__label" aria-hidden="true">Cargando</span>
+      </div>
+    </div>
+
     <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
     <!-- =====================================================================
@@ -532,8 +644,8 @@
                 class="route-slide__image"
                 src="assets/images/faq/faq-ev6-origin.jpg"
                 alt="Skyworth EV6 II eléctrico listo para recorridos urbanos y de carretera"
-                width="1000"
-                height="647"
+                width="1046"
+                height="679"
                 loading="lazy"
               />
             </figure>
@@ -605,8 +717,8 @@
                   class="model-card__image"
                   src="assets/images/models/model-ev6-ii.png"
                   alt="Skyworth EV6 II color blanco perla en vista lateral tres cuartos"
-                  width="835"
-                  height="365"
+                  width="785"
+                  height="350"
                   loading="lazy"
                 />
               </div>
@@ -637,6 +749,45 @@
                   >
                     Cotiza por WhatsApp
                   </button>
+                </div>
+                <div
+                  class="model-card__secondary-actions"
+                  data-reveal="fade-up"
+                  data-reveal-delay="4"
+                >
+                  <button
+                    type="button"
+                    class="btn btn--outline"
+                    data-open-modal="model"
+                    data-model-id="ev6-ii"
+                  >
+                    Ver ficha técnica
+                  </button>
+                  <a
+                    class="btn btn--outline"
+                    href="assets/docs/ficha-tecnica-skyworth-ev6-ii.pdf"
+                    download="Ficha-Tecnica-Skyworth-EV6-II.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Descargar ficha técnica del Skyworth EV6 II en PDF"
+                  >
+                    <svg
+                      class="od-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Descargar PDF
+                  </a>
                 </div>
               </div>
             </article>
@@ -680,6 +831,45 @@
                   >
                     Cotiza por WhatsApp
                   </button>
+                </div>
+                <div
+                  class="model-card__secondary-actions"
+                  data-reveal="fade-up"
+                  data-reveal-delay="4"
+                >
+                  <button
+                    type="button"
+                    class="btn btn--outline"
+                    data-open-modal="model"
+                    data-model-id="baw-212"
+                  >
+                    Ver ficha técnica
+                  </button>
+                  <a
+                    class="btn btn--outline"
+                    href="assets/docs/ficha-tecnica-baw-212.pdf"
+                    download="Ficha-Tecnica-BAW-212-Machinist.pdf"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="Descargar ficha técnica del BAW 212 Machinist en PDF"
+                  >
+                    <svg
+                      class="od-icon"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Descargar PDF
+                  </a>
                 </div>
               </div>
             </article>
@@ -889,8 +1079,8 @@
                     class="faq-card__image"
                     src="assets/images/faq/faq-ev6-origin.jpg"
                     alt="Vista posterior tres cuartos del SUV eléctrico Skyworth EV6 II"
-                    width="1000"
-                    height="647"
+                    width="1046"
+                    height="679"
                     loading="lazy"
                   />
                 </div>
@@ -1240,6 +1430,7 @@
 
     <!-- Modular vanilla JS (deferred in strict dependency order for file:// & HTTP) -->
     <script defer src="scripts/data.js"></script>
+    <script defer src="scripts/loader.js"></script>
     <script defer src="scripts/animations.js"></script>
     <script defer src="scripts/carousels.js"></script>
     <script defer src="scripts/modals.js"></script>

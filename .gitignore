@@ -13,11 +13,13 @@
 assets/images/editorial/Car service.jpg
 assets/images/editorial/ki-hybrid-engine.jpg
 
-# Large reference uploads and chat screenshots (kept locally, excluded from repo)
-Web-Ezka-Motors.pdf
-Web-Ezka-Motors.jpg
+# Large reference uploads and chat screenshots dropped at project root (kept locally)
+/*.pdf
+/*.jpg
+/*.jpeg
 /image.png
 /image-*.png
+/modelo-Skyworth-*.png
 
 # OS & editor artifacts
 .DS_Store

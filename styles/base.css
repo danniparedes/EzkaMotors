@@ -33,8 +33,9 @@ main {
   overflow-x: clip;
 }
 
-/* Lock page scroll while a modal or mobile drawer is open */
-body.is-modal-open {
+/* Lock page scroll while a modal, mobile drawer, or initial loader is active */
+body.is-modal-open,
+body.is-loading {
   overflow: hidden;
 }
 
@@ -92,7 +93,7 @@ button {
 }
 
 /* Ensure the native HTML [hidden] attribute overrides component display rules */
-[hidden] {
+[hidden]:not([hidden='until-found']) {
   display: none !important;
 }
 

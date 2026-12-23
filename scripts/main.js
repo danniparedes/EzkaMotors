@@ -120,8 +120,22 @@
       EzkaApp.carousels.initFaqCarousel();
     }
 
+    const hasPageLoader = Boolean(
+      EzkaApp.loader && document.querySelector('[data-page-loader]')
+    );
+
     if (EzkaApp.animations) {
-      EzkaApp.animations.initScrollReveals();
+      EzkaApp.animations.initScrollReveals({ deferHero: hasPageLoader });
+    }
+
+    if (hasPageLoader) {
+      EzkaApp.loader.initPageLoader({
+        onDismiss: () => {
+          if (EzkaApp.animations) {
+            EzkaApp.animations.triggerHeroEntrance();
+          }
+        },
+      });
     }
 
     const modalController = EzkaApp.modals

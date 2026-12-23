@@ -39,6 +39,7 @@
 
   --color-border-subtle: rgba(26, 26, 26, 0.12);
   --color-border-input: #c2c2c2;
+  --color-loader-track: rgba(26, 26, 26, 0.09);
 
   /* -------------------------------------------------------------------------
    * Signature Ezka Brand Gradients
@@ -284,5 +285,11 @@
   /* Ambient gradient-shift pacing for brand gradient boxes and bands */
   --duration-gradient-shift: 6s;
   --duration-gradient-ambient: 8s;
+  /* Branded page preloader sizing and spinner cadence */
+  --loader-size: clamp(152px, 34vw, 180px);
+  --duration-loader-spin: 1.15s;
+  --duration-loader-orbit: 2.1s;
+  --duration-loader-pulse: 2.2s;
+  --duration-loader-exit: 480ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }

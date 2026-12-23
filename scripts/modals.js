@@ -335,13 +335,15 @@
     }
 
     /**
-     * Renders vehicle details modal from `EzkaApp.data.MODELS`.
+     * Renders vehicle details modal from `EzkaApp.data.MODELS`, including
+     * verified technical specifications and a direct PDF spec-sheet download.
      *
      * @param {string} modelId - Model key (`ev6-ii` or `baw-212`).
      * @returns {void}
      */
     function renderModelModal(modelId) {
       const model = EzkaApp.data.MODELS[modelId] || EzkaApp.data.MODELS['baw-212'];
+      const eyebrow = model.version ? `Ficha técnica · ${model.version}` : 'Ficha técnica';
       const specsHtml = model.specs
         .map(
           (spec) => `
@@ -353,8 +355,37 @@
         )
         .join('');
 
+      const downloadActionHtml = model.specSheet
+        ? `
+            <a
+              class="btn btn--outline"
+              href="${escapeHtml(model.specSheet.url)}"
+              download="${escapeHtml(model.specSheet.filename)}"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                class="od-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Descargar ficha técnica (PDF)
+            </a>
+          `
+        : '';
+
       setContent(
-        'Ficha del modelo',
+        eyebrow,
         model.name,
         `
           <p>${escapeHtml(model.tagline)}</p>
@@ -376,6 +407,7 @@
             >
               Cotiza por WhatsApp
             </button>
+            ${downloadActionHtml}
           </div>
         `
       );
